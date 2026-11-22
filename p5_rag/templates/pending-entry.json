@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "entries": [
+    {
+      "id": "kb.pending.example",
+      "title": "Pending manual curation",
+      "category": "Authentication failures",
+      "description": {
+        "text": "Pending manual source review; this template is not remediation guidance.",
+        "source_ids": [
+          "owasp-auth"
+        ]
+      },
+      "aliases": [
+        "pending example"
+      ],
+      "category_aliases": [
+        "A07:2025 Authentication Failures"
+      ],
+      "plugins": [
+        "bruteforce",
+        "http_auth"
+      ],
+      "cwe_mappings": [],
+      "owasp_mappings": [],
+      "remediation": [
+        {
+          "text": "Pending: write a short supported paraphrase after source review.",
+          "source_ids": [
+            "owasp-auth"
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "text": "Pending: document a controlled verification adaptation after source review.",
+          "source_ids": [
+            "owasp-auth"
+          ]
+        }
+      ],
+      "limitations": [
+        "Template only; never eligible for retrieval until content and citations are reviewed."
+      ],
+      "source_ids": [
+        "owasp-auth"
+      ],
+      "review_status": "pending_verification",
+      "reviewed_on": null,
+      "scanner_scope": "implemented"
+    }
+  ]
+}

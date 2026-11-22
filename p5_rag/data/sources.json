@@ -1,0 +1,361 @@
+{
+  "schema_version": "1.0",
+  "sources": [
+    {
+      "id": "owasp-auth",
+      "title": "Authentication Cheat Sheet",
+      "publisher": "OWASP",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+      "identifiers": [],
+      "sections": [
+        "Implement Proper Password Strength Controls",
+        "Login Throttling",
+        "Account Lockout"
+      ],
+      "retrieved_on": "2026-11-22",
+      "published_on": null,
+      "last_updated_on": null,
+      "review_status": "verified",
+      "review_notes": "Manually reviewed the cited official page sections on the retrieval date. Unknown publication/update dates remain null. No verbatim body excerpt is stored.",
+      "license": {
+        "label": "CC-BY-SA-4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    {
+      "id": "owasp-idor",
+      "title": "Insecure Direct Object Reference Prevention Cheat Sheet",
+      "publisher": "OWASP",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html",
+      "identifiers": [],
+      "sections": [
+        "Identifier complexity",
+        "Verifying access controls"
+      ],
+      "retrieved_on": "2026-11-22",
+      "published_on": null,
+      "last_updated_on": null,
+      "review_status": "verified",
+      "review_notes": "Manually reviewed the cited official page sections on the retrieval date. Unknown publication/update dates remain null. No verbatim body excerpt is stored.",
+      "license": {
+        "label": "CC-BY-SA-4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    {
+      "id": "owasp-ssrf",
+      "title": "Server Side Request Forgery Prevention Cheat Sheet",
+      "publisher": "OWASP",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
+      "identifiers": [],
+      "sections": [
+        "Available protections",
+        "Application layer",
+        "Network layer"
+      ],
+      "retrieved_on": "2026-11-22",
+      "published_on": null,
+      "last_updated_on": null,
+      "review_status": "verified",
+      "review_notes": "Manually reviewed the cited official page sections on the retrieval date. Unknown publication/update dates remain null. No verbatim body excerpt is stored.",
+      "license": {
+        "label": "CC-BY-SA-4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    {
+      "id": "owasp-rest",
+      "title": "REST Security Cheat Sheet",
+      "publisher": "OWASP",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html",
+      "identifiers": [],
+      "sections": [
+        "HTTPS",
+        "Restrict HTTP methods"
+      ],
+      "retrieved_on": "2026-11-22",
+      "published_on": null,
+      "last_updated_on": null,
+      "review_status": "verified",
+      "review_notes": "Manually reviewed the cited official page sections on the retrieval date. Unknown publication/update dates remain null. No verbatim body excerpt is stored.",
+      "license": {
+        "label": "CC-BY-SA-4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    {
+      "id": "owasp-sqli",
+      "title": "SQL Injection Prevention Cheat Sheet",
+      "publisher": "OWASP",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+      "identifiers": [],
+      "sections": [
+        "Introduction",
+        "Examples of injections"
+      ],
+      "retrieved_on": "2026-11-22",
+      "published_on": null,
+      "last_updated_on": null,
+      "review_status": "verified",
+      "review_notes": "Manually reviewed the cited official page sections on the retrieval date. Unknown publication/update dates remain null. No verbatim body excerpt is stored.",
+      "license": {
+        "label": "CC-BY-SA-4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    {
+      "id": "owasp-xss",
+      "title": "Cross Site Scripting Prevention Cheat Sheet",
+      "publisher": "OWASP",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+      "identifiers": [],
+      "sections": [
+        "XSS Defense Philosophy",
+        "Output Encoding"
+      ],
+      "retrieved_on": "2026-11-22",
+      "published_on": null,
+      "last_updated_on": null,
+      "review_status": "verified",
+      "review_notes": "Manually reviewed the cited official page sections on the retrieval date. Unknown publication/update dates remain null. No verbatim body excerpt is stored.",
+      "license": {
+        "label": "CC-BY-SA-4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    {
+      "id": "owasp-csp",
+      "title": "Content Security Policy Cheat Sheet",
+      "publisher": "OWASP",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html",
+      "identifiers": [],
+      "sections": [
+        "Defense in Depth",
+        "Content-Security-Policy-Report-Only Header"
+      ],
+      "retrieved_on": "2026-11-22",
+      "published_on": null,
+      "last_updated_on": null,
+      "review_status": "verified",
+      "review_notes": "Manually reviewed the cited official page sections on the retrieval date. Unknown publication/update dates remain null. No verbatim body excerpt is stored.",
+      "license": {
+        "label": "CC-BY-SA-4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    {
+      "id": "mitre-cwe-307",
+      "title": "CWE-307: Improper Restriction of Excessive Authentication Attempts",
+      "publisher": "MITRE",
+      "url": "https://cwe.mitre.org/data/definitions/307.html",
+      "identifiers": [
+        "CWE-307"
+      ],
+      "sections": [
+        "Description"
+      ],
+      "retrieved_on": "2026-11-22",
+      "published_on": null,
+      "last_updated_on": null,
+      "review_status": "verified",
+      "review_notes": "Manually reviewed the cited official page sections on the retrieval date. Unknown publication/update dates remain null. No verbatim body excerpt is stored.",
+      "license": {
+        "label": "MITRE CWE Terms of Use",
+        "url": "https://cwe.mitre.org/about/termsofuse.html"
+      }
+    },
+    {
+      "id": "mitre-cwe-521",
+      "title": "CWE-521: Weak Password Requirements",
+      "publisher": "MITRE",
+      "url": "https://cwe.mitre.org/data/definitions/521.html",
+      "identifiers": [
+        "CWE-521"
+      ],
+      "sections": [
+        "Description"
+      ],
+      "retrieved_on": "2026-11-22",
+      "published_on": null,
+      "last_updated_on": null,
+      "review_status": "verified",
+      "review_notes": "Manually reviewed the cited official page sections on the retrieval date. Unknown publication/update dates remain null. No verbatim body excerpt is stored.",
+      "license": {
+        "label": "MITRE CWE Terms of Use",
+        "url": "https://cwe.mitre.org/about/termsofuse.html"
+      }
+    },
+    {
+      "id": "mitre-cwe-639",
+      "title": "CWE-639: Authorization Bypass Through User-Controlled Key",
+      "publisher": "MITRE",
+      "url": "https://cwe.mitre.org/data/definitions/639.html",
+      "identifiers": [
+        "CWE-639"
+      ],
+      "sections": [
+        "Description"
+      ],
+      "retrieved_on": "2026-11-22",
+      "published_on": null,
+      "last_updated_on": null,
+      "review_status": "verified",
+      "review_notes": "Manually reviewed the cited official page sections on the retrieval date. Unknown publication/update dates remain null. No verbatim body excerpt is stored.",
+      "license": {
+        "label": "MITRE CWE Terms of Use",
+        "url": "https://cwe.mitre.org/about/termsofuse.html"
+      }
+    },
+    {
+      "id": "mitre-cwe-918",
+      "title": "CWE-918: Server-Side Request Forgery",
+      "publisher": "MITRE",
+      "url": "https://cwe.mitre.org/data/definitions/918",
+      "identifiers": [
+        "CWE-918"
+      ],
+      "sections": [
+        "Description"
+      ],
+      "retrieved_on": "2026-11-22",
+      "published_on": null,
+      "last_updated_on": null,
+      "review_status": "verified",
+      "review_notes": "Manually reviewed the cited official page sections on the retrieval date. Unknown publication/update dates remain null. No verbatim body excerpt is stored.",
+      "license": {
+        "label": "MITRE CWE Terms of Use",
+        "url": "https://cwe.mitre.org/about/termsofuse.html"
+      }
+    },
+    {
+      "id": "mitre-cwe-89",
+      "title": "CWE-89: Improper Neutralization of Special Elements used in an SQL Command",
+      "publisher": "MITRE",
+      "url": "https://cwe.mitre.org/data/definitions/89",
+      "identifiers": [
+        "CWE-89"
+      ],
+      "sections": [
+        "Description"
+      ],
+      "retrieved_on": "2026-11-22",
+      "published_on": null,
+      "last_updated_on": null,
+      "review_status": "verified",
+      "review_notes": "Manually reviewed the cited official page sections on the retrieval date. Unknown publication/update dates remain null. No verbatim body excerpt is stored.",
+      "license": {
+        "label": "MITRE CWE Terms of Use",
+        "url": "https://cwe.mitre.org/about/termsofuse.html"
+      }
+    },
+    {
+      "id": "mitre-cwe-79",
+      "title": "CWE-79: Improper Neutralization of Input During Web Page Generation",
+      "publisher": "MITRE",
+      "url": "https://cwe.mitre.org/data/definitions/79.html",
+      "identifiers": [
+        "CWE-79"
+      ],
+      "sections": [
+        "Description"
+      ],
+      "retrieved_on": "2026-11-22",
+      "published_on": null,
+      "last_updated_on": null,
+      "review_status": "verified",
+      "review_notes": "Manually reviewed the cited official page sections on the retrieval date. Unknown publication/update dates remain null. No verbatim body excerpt is stored.",
+      "license": {
+        "label": "MITRE CWE Terms of Use",
+        "url": "https://cwe.mitre.org/about/termsofuse.html"
+      }
+    },
+    {
+      "id": "owasp-2025-a01",
+      "title": "A01:2025 Broken Access Control",
+      "publisher": "OWASP",
+      "url": "https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/",
+      "identifiers": [
+        "A01:2025"
+      ],
+      "sections": [
+        "Description",
+        "List of Mapped CWEs"
+      ],
+      "retrieved_on": "2026-11-22",
+      "published_on": null,
+      "last_updated_on": null,
+      "review_status": "verified",
+      "review_notes": "Manually reviewed the cited official page sections on the retrieval date. Unknown publication/update dates remain null. No verbatim body excerpt is stored.",
+      "license": {
+        "label": "CC-BY-3.0",
+        "url": "https://creativecommons.org/licenses/by/3.0/"
+      }
+    },
+    {
+      "id": "owasp-2025-a02",
+      "title": "A02:2025 Security Misconfiguration",
+      "publisher": "OWASP",
+      "url": "https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/",
+      "identifiers": [
+        "A02:2025"
+      ],
+      "sections": [
+        "Description",
+        "How to prevent"
+      ],
+      "retrieved_on": "2026-11-22",
+      "published_on": null,
+      "last_updated_on": null,
+      "review_status": "verified",
+      "review_notes": "Manually reviewed the cited official page sections on the retrieval date. Unknown publication/update dates remain null. No verbatim body excerpt is stored.",
+      "license": {
+        "label": "CC-BY-3.0",
+        "url": "https://creativecommons.org/licenses/by/3.0/"
+      }
+    },
+    {
+      "id": "owasp-2025-a05",
+      "title": "A05:2025 Injection",
+      "publisher": "OWASP",
+      "url": "https://top10.owasp.org/2025/A05_2025-Injection/",
+      "identifiers": [
+        "A05:2025"
+      ],
+      "sections": [
+        "Description",
+        "List of Mapped CWEs"
+      ],
+      "retrieved_on": "2026-11-22",
+      "published_on": null,
+      "last_updated_on": null,
+      "review_status": "verified",
+      "review_notes": "Manually reviewed the cited official page sections on the retrieval date. Unknown publication/update dates remain null. No verbatim body excerpt is stored.",
+      "license": {
+        "label": "CC-BY-3.0",
+        "url": "https://creativecommons.org/licenses/by/3.0/"
+      }
+    },
+    {
+      "id": "owasp-2025-a07",
+      "title": "A07:2025 Authentication Failures",
+      "publisher": "OWASP",
+      "url": "https://top10.owasp.org/2025/A07_2025-Authentication_Failures/",
+      "identifiers": [
+        "A07:2025"
+      ],
+      "sections": [
+        "Description",
+        "List of Mapped CWEs"
+      ],
+      "retrieved_on": "2026-11-22",
+      "published_on": null,
+      "last_updated_on": null,
+      "review_status": "verified",
+      "review_notes": "Manually reviewed the cited official page sections on the retrieval date. Unknown publication/update dates remain null. No verbatim body excerpt is stored.",
+      "license": {
+        "label": "CC-BY-3.0",
+        "url": "https://creativecommons.org/licenses/by/3.0/"
+      }
+    }
+  ]
+}

@@ -131,3 +131,10 @@ No automatic ingestion job marks entries verified. The catalog is manually curat
 Eight topics are not comprehensive vulnerability coverage. Aliases are mainly English with a few French legacy labels; lexical matching can miss paraphrases or match negated text (e.g. “no weak credentials found”). `guidance_only` never means a positive diagnosis. The system excludes raw evidence instead of trying to understand it, so it cannot resolve contradictory evidence automatically. Runtime source liveness and semantic citation entailment are not checked; manual source review remains essential. Synthetic live smoke/hardening runs are available, but do not establish general answer accuracy or model safety. See [EVALUATION.md](EVALUATION.md).
 
 Only `p5_rag/` files are added. Shared contracts, scoring, P1–P4 code and dashboard files stay unchanged. No commits, pushes, merges or PRs are performed by this module.
+
+## Local dashboard API
+
+The optional P5-owned development API and React assistant integration are described
+in [LOCAL_API.md](LOCAL_API.md). Run `python -m p5_rag.dev_api --model qwen2.5:7b`
+from the repository root. This reuses the existing assistant and does not define
+P1 backend routes or expose Ollama directly to the browser.

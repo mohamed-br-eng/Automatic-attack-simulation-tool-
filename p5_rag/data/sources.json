@@ -29,14 +29,16 @@
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html",
       "identifiers": [],
       "sections": [
+        "Introduction",
         "Identifier complexity",
-        "Verifying access controls"
+        "Verifying access controls",
+        "Mitigation"
       ],
       "retrieved_on": "2026-11-22",
       "published_on": null,
       "last_updated_on": null,
       "review_status": "verified",
-      "review_notes": "Manually reviewed the cited official page sections on the retrieval date. Unknown publication/update dates remain null. No verbatim body excerpt is stored.",
+      "review_notes": "Re-reviewed official sections on 2026-11-22 for explanation, rationale, implementation and derived lab-verification guidance. Short P5 paraphrases; no publication/update dates inferred.",
       "license": {
         "label": "CC-BY-SA-4.0",
         "url": "https://creativecommons.org/licenses/by-sa/4.0/"
@@ -49,15 +51,17 @@
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
       "identifiers": [],
       "sections": [
+        "Context",
         "Available protections",
         "Application layer",
+        "Domain name",
         "Network layer"
       ],
       "retrieved_on": "2026-11-22",
       "published_on": null,
       "last_updated_on": null,
       "review_status": "verified",
-      "review_notes": "Manually reviewed the cited official page sections on the retrieval date. Unknown publication/update dates remain null. No verbatim body excerpt is stored.",
+      "review_notes": "Re-reviewed official sections on 2026-11-22 for explanation, rationale, implementation and derived lab-verification guidance. Short P5 paraphrases; no publication/update dates inferred.",
       "license": {
         "label": "CC-BY-SA-4.0",
         "url": "https://creativecommons.org/licenses/by-sa/4.0/"
@@ -91,13 +95,17 @@
       "identifiers": [],
       "sections": [
         "Introduction",
-        "Examples of injections"
+        "Parameterized Queries",
+        "Allow-List Input Validation",
+        "Least Privilege",
+        "Testing and detection",
+        "Basic SQL injection"
       ],
       "retrieved_on": "2026-11-22",
       "published_on": null,
       "last_updated_on": null,
       "review_status": "verified",
-      "review_notes": "Manually reviewed the cited official page sections on the retrieval date. Unknown publication/update dates remain null. No verbatim body excerpt is stored.",
+      "review_notes": "Re-reviewed official sections on 2026-11-22 for explanation, rationale, implementation and derived lab-verification guidance. Short P5 paraphrases; no publication/update dates inferred. A three-line JDBC example is a short attributed code excerpt from Basic SQL injection; surrounding setup is explicitly assumed.",
       "license": {
         "label": "CC-BY-SA-4.0",
         "url": "https://creativecommons.org/licenses/by-sa/4.0/"
@@ -111,13 +119,16 @@
       "identifiers": [],
       "sections": [
         "XSS Defense Philosophy",
-        "Output Encoding"
+        "Framework Security",
+        "Output Encoding",
+        "HTML Sanitization",
+        "Safe Sinks"
       ],
       "retrieved_on": "2026-11-22",
       "published_on": null,
       "last_updated_on": null,
       "review_status": "verified",
-      "review_notes": "Manually reviewed the cited official page sections on the retrieval date. Unknown publication/update dates remain null. No verbatim body excerpt is stored.",
+      "review_notes": "Re-reviewed official sections on 2026-11-22 for explanation, rationale, implementation and derived lab-verification guidance. Short P5 paraphrases; no publication/update dates inferred. One textContent assignment is a short attributed code excerpt; ordinary-element and no-pre-encoding restrictions are retained.",
       "license": {
         "label": "CC-BY-SA-4.0",
         "url": "https://creativecommons.org/licenses/by-sa/4.0/"

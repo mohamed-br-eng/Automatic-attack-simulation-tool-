@@ -1,0 +1,23 @@
+{
+  "browser": "Native Edge",
+  "real_sql_answer_observed": true,
+  "mobile": {
+    "composerBottom": 927.7778358459472,
+    "composerTop": 865.59033203125,
+    "pageHeight": 937,
+    "pageWidth": 433,
+    "successLabels": 0,
+    "transcriptHeight": 659,
+    "transcriptScrollHeight": 861,
+    "viewportHeight": 937,
+    "width": 433
+  },
+  "desktop": {
+    "composerBottom": 1000.6771278381348,
+    "pageHeight": 1016,
+    "pageWidth": 2124,
+    "viewportHeight": 1016,
+    "width": 2124
+  },
+  "screenshot_capture": "Two CDP Page.captureScreenshot attempts timed out; no final-layout screenshot claimed."
+}

@@ -155,7 +155,7 @@
       "title": "Object-level authorization and IDOR",
       "category": "Broken access control",
       "description": {
-        "text": "A user-controlled object reference can expose another user's record when authorization is not enforced.",
+        "text": "Insecure direct object reference, or IDOR, is an object-level authorization failure. A user changes a record identifier and the server allows access to another user's object without checking entitlement. The identifier may be in a URL, request body or filename. Knowing an identifier is not the same as having permission to use it.",
         "source_ids": [
           "mitre-cwe-639"
         ]
@@ -191,13 +191,13 @@
       ],
       "remediation": [
         {
-          "text": "Enforce server-side authorization for every referenced object.",
+          "text": "Authorize every object access on the server, using the authenticated user's permitted dataset rather than a lookup across all records. Apply the check consistently to reads and changes, including export or administrative operations. This prevents a valid identifier from bypassing the ownership or access policy.",
           "source_ids": [
             "owasp-idor"
           ]
         },
         {
-          "text": "Use opaque identifiers only as an additional measure, not a replacement for ownership checks.",
+          "text": "Opaque identifiers make guessing harder, but they cannot replace authorization. An identifier can still leak. Derive the current user from trusted session information instead of accepting a caller-supplied user ID as proof of identity. Check each access, even in multi-step flows.",
           "source_ids": [
             "owasp-idor"
           ]
@@ -205,7 +205,7 @@
       ],
       "verification": [
         {
-          "text": "With controlled accounts of different scopes, verify cross-account object access is denied.",
+          "text": "Create dedicated lab accounts with different access scopes and objects owned by each. Verify one account cannot read or change the other's objects, while permitted same-account operations still work. Repeat across supported operations and both predictable and opaque identifiers. Check actual data and effects rather than relying on an HTTP status alone.",
           "source_ids": [
             "owasp-idor"
           ]
@@ -228,7 +228,7 @@
       "title": "Server-side request forgery",
       "category": "Broken access control",
       "description": {
-        "text": "A server-side fetch may reach unintended destinations when user-controlled locations are insufficiently restricted.",
+        "text": "Server-side request forgery, or SSRF, occurs when user-controlled input steers a server-side request to an unintended destination. The request uses the server's network position rather than the user's, potentially reaching services the user cannot access directly. URL parsing, allowed destinations and redirects therefore need controls at the server's outbound request boundary.",
         "source_ids": [
           "mitre-cwe-918"
         ]
@@ -260,13 +260,19 @@
       ],
       "remediation": [
         {
-          "text": "Restrict intended destinations, schemes and resolved addresses; control redirects.",
+          "text": "Define the destinations the feature genuinely needs. When they are known, allow only those application-owned hosts, addresses and protocols, using a reliable parser and explicit comparisons. Disable automatic redirects or validate every permitted destination again; a trusted initial URL must not redirect around the destination policy.",
           "source_ids": [
             "owasp-ssrf"
           ]
         },
         {
-          "text": "Apply outbound network restrictions appropriate to the application.",
+          "text": "Restrict outbound network access as well as validating input. Permit only the connections the feature requires, so an application-layer mistake does not automatically expose the entire internal network. Keep application and network controls complementary.",
+          "source_ids": [
+            "owasp-ssrf"
+          ]
+        },
+        {
+          "text": "If arbitrary external destinations are a real requirement, account for private and local addresses, IPv4 and IPv6, and DNS resolution changes. Validate resolved addresses and monitor allowlisted domains for unexpected internal resolutions. A hostname string check alone is not a complete SSRF defense.",
           "source_ids": [
             "owasp-ssrf"
           ]
@@ -274,7 +280,7 @@
       ],
       "verification": [
         {
-          "text": "Use controlled endpoints to verify permitted destinations and rejection of disallowed redirects or address resolutions.",
+          "text": "In an authorized lab, use controlled endpoints to test permitted destinations and rejection of disallowed addresses, protocols and redirects. Include DNS-resolution and address-family cases relevant to the implementation. Confirm the outbound network policy independently. These are defensive checks; do not use real cloud metadata or unrelated internal services as test targets.",
           "source_ids": [
             "owasp-ssrf"
           ]
@@ -353,7 +359,7 @@
       "title": "SQL injection prevention",
       "category": "Injection",
       "description": {
-        "text": "Untrusted values may change SQL query structure when code and data are not kept separate.",
+        "text": "SQL injection occurs when untrusted input becomes part of a database query's instructions instead of remaining a data value. A query built by concatenating input can therefore perform a different operation from the one intended. The consequences depend on the database account's permissions and may include reading or changing records.",
         "source_ids": [
           "mitre-cwe-89"
         ]
@@ -386,13 +392,25 @@
       ],
       "remediation": [
         {
-          "text": "Bind data values through parameterized query APIs.",
+          "text": "Replace string-concatenated queries with parameterized queries. Define SQL structure first, then bind every untrusted value through the database driver's parameter API. Binding keeps the value separate from SQL syntax, so special characters remain data. Apply this to queries built from request input, stored data and other services; an ORM alone does not guarantee safe query construction.",
           "source_ids": [
             "owasp-sqli"
           ]
         },
         {
-          "text": "Choose dynamic identifiers from fixed application-owned options.",
+          "text": "Choose dynamic table names, column names and sort directions from fixed application-owned mappings. Parameter markers generally represent values, not these SQL identifiers. Type and format validation add useful checks but do not make concatenation safe.",
+          "source_ids": [
+            "owasp-sqli"
+          ]
+        },
+        {
+          "text": "Give the application database account only the operations and objects it needs, avoiding administrative privileges. This limits potential damage but does not replace parameterization. Review dynamic SQL inside stored procedures as well as their callers.",
+          "source_ids": [
+            "owasp-sqli"
+          ]
+        },
+        {
+          "text": "OWASP illustrates JDBC binding with this fragment. It assumes an existing `connection`, a `query` containing a value placeholder, and a `customerName` value:\n\n```java\nPreparedStatement statement = connection.prepareStatement(query);\nstatement.setString(1, customerName);\nResultSet results = statement.executeQuery();\n```",
           "source_ids": [
             "owasp-sqli"
           ]
@@ -400,7 +418,7 @@
       ],
       "verification": [
         {
-          "text": "Review query construction and use safe lab regression inputs to confirm values cannot alter query structure.",
+          "text": "Review application queries and stored procedures for remaining concatenation. Confirm values are bound and identifiers use fixed mappings. In an authorized lab, add regression cases containing SQL-significant characters and verify they remain data while legitimate queries still work; a clean scan alone is not proof.",
           "source_ids": [
             "owasp-sqli"
           ]
@@ -423,7 +441,7 @@
       "title": "Cross-site scripting prevention",
       "category": "Injection",
       "description": {
-        "text": "Untrusted web content can be interpreted as active browser content when output handling is unsafe.",
+        "text": "Cross-site scripting, or XSS, happens when a web application places untrusted data into a page in a way that lets the browser interpret it as executable content. The issue is the output context and API used, not simply the presence of a particular input string. A missed rendering path can undermine otherwise protected pages.",
         "source_ids": [
           "mitre-cwe-79"
         ]
@@ -456,13 +474,19 @@
       ],
       "remediation": [
         {
-          "text": "Use context-appropriate output encoding and text-safe rendering APIs.",
+          "text": "Keep framework auto-escaping enabled and prefer APIs that insert text instead of parsing HTML. When inserting values into HTML, attributes, JavaScript, CSS or URLs, use the protection appropriate to that specific context. One generic encoder or input filter cannot protect every browser interpretation.",
           "source_ids": [
             "owasp-xss"
           ]
         },
         {
-          "text": "Sanitize intentionally accepted HTML using a maintained sanitizer.",
+          "text": "When the feature genuinely accepts user-authored HTML, use a maintained HTML sanitizer. Do not alter sanitized content through an unsafe transformation afterwards. Treat CSP as an additional control, not a substitute for safe rendering and sanitization; framework escape hatches can reintroduce the weakness.",
+          "source_ids": [
+            "owasp-xss"
+          ]
+        },
+        {
+          "text": "For plain text in an ordinary element, OWASP demonstrates:\n\n```javascript\nelem.textContent = dangerVariable;\n```\nThis creates text without parsing HTML. Pass the original value rather than pre-encoding it, and do not apply this pattern to script or style content.",
           "source_ids": [
             "owasp-xss"
           ]
@@ -470,7 +494,7 @@
       ],
       "verification": [
         {
-          "text": "Inspect the output context and verify controlled canaries remain inert in relevant rendering paths.",
+          "text": "Trace each untrusted input to its rendering context and check the selected encoder, safe sink or sanitizer. Add authorized regression cases for the relevant contexts and confirm text stays text while intended formatting still works. Review framework bypasses and sanitizer updates; a visible reflection alone does not establish executable XSS.",
           "source_ids": [
             "owasp-xss"
           ]

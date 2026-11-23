@@ -18,3 +18,28 @@ The permission notice below is reproduced as required by those terms:
 > CWE™ is free to use by any organization or individual for any research, development, and/or commercial purposes, per these CWE Terms of Use. Accordingly, The MITRE Corporation hereby grants you a non-exclusive, royalty-free license to use CWE for research, development, and commercial purposes. Any copy you make for such purposes is authorized on the condition that you reproduce MITRE’s copyright designation and this license in any such copy. CWE is a trademark of The MITRE Corporation.
 
 The information is supplied on an “as is” basis under the linked source disclaimers. Review the current upstream terms before broader redistribution. Related CWE references describe curated knowledge topics and do not assert a CWE classification for any imported finding.
+
+## Response-depth review — 22 November 2026
+
+The SQL injection, IDOR, SSRF and XSS entries were re-reviewed and expanded in
+place. Stable topic and existing claim indices retain their subject; additional
+claims are appended. CWE/OWASP mappings are unchanged, and no mapping is assigned
+to a finding. Short original paraphrases now cover reasoning, implementation
+boundaries and derived authorized-lab verification steps. Source review sections
+and notes in `data/sources.json` record this pass; publication/update dates remain
+unknown, not inferred from the retrieval date.
+
+Two short code excerpts are now retained under the existing CC BY-SA 4.0 notice:
+- `kb.injection.sql:remediation:3`: three lines from OWASP's JDBC prepared-statement
+  example in [Basic SQL injection](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html#basic-sql-injection).
+  The surrounding SELECT and application setup are omitted; the text explicitly
+  states that the query, connection and value already exist. This avoids treating
+  a credential-like field name in the longer example as acceptable prompt data.
+- `kb.injection.xss:remediation:2`: one `textContent` assignment from OWASP's
+  [Safe Sinks](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html#safe-sinks).
+  Ordinary-element, original-text and script/style limitations are retained.
+
+These are credited source illustrations, not executable tools, scan payloads or
+complete drop-in application implementations. No model-generated examples were
+added. The existing redaction and suspicious-instruction checks run unchanged on
+all curated claims before they can enter model context.

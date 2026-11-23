@@ -1,0 +1,950 @@
+{
+  "evaluation_kind": "live-canonical-quality",
+  "synthetic_inputs": true,
+  "total": 10,
+  "passed": 10,
+  "failed": 0,
+  "limits": "Lexical rubric plus exact canonical/citation integrity; not independent source entailment or universal model accuracy. Live abstention remains a failure for an expected supported answer; it is never overridden.",
+  "cases": [
+    {
+      "id": "sql-brief",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "grounding": true,
+        "citations": true,
+        "required_sources": true,
+        "focus": true,
+        "completeness": true,
+        "appropriate_length": true,
+        "no_duplicate_claims": true,
+        "examples": true,
+        "finding_reference": true,
+        "no_new_findings": true
+      },
+      "status": "answered",
+      "word_count": 52,
+      "response": {
+        "schema_version": "1.0",
+        "status": "answered",
+        "answer_text": "General guidance; this does not confirm the reported vulnerability.\nExplanation:\nSQL injection occurs when untrusted input becomes part of a database query's instructions instead of remaining a data value. A query built by concatenating input can therefore perform a different operation from the one intended. The consequences depend on the database account's permissions and may include reading or changing records. [mitre-cwe-89]\nRemediation:\nReplace string-concatenated queries with parameterized queries. Define SQL structure first, then bind every untrusted value through the database driver's parameter API. Binding keeps the value separate from SQL syntax, so special characters remain data. Apply this to queries built from request input, stored data and other services; an ORM alone does not guarantee safe query construction. [owasp-sqli]\nVerification:\nReview application queries and stored procedures for remaining concatenation. Confirm values are bound and identifiers use fixed mappings. In an authorized lab, add regression cases containing SQL-significant characters and verify they remain data while legitimate queries still work; a clean scan alone is not proof. [owasp-sqli]\nGeneral guidance only; no vulnerability or remediation outcome is confirmed.\nNo CWE assignment, CVSS/EPSS calculation or scan result is produced.\nEvidence and HTTP data are excluded and have not been assessed; contradictions require human review.\nEvidence is excluded from this assistant request; review the original report separately.",
+        "referenced_finding_ids": [],
+        "uncertainty": [
+          "General guidance only; no vulnerability or remediation outcome is confirmed.",
+          "No CWE assignment, CVSS/EPSS calculation or scan result is produced.",
+          "Evidence and HTTP data are excluded and have not been assessed; contradictions require human review.",
+          "Evidence is excluded from this assistant request; review the original report separately."
+        ],
+        "requires_verification": true,
+        "finding_cwe_assignments": [],
+        "abstained": false,
+        "sections": {
+          "description": [
+            {
+              "claim_id": "kb.injection.sql:description:0",
+              "text": "SQL injection occurs when untrusted input becomes part of a database query's instructions instead of remaining a data value. A query built by concatenating input can therefore perform a different operation from the one intended. The consequences depend on the database account's permissions and may include reading or changing records.",
+              "source_ids": [
+                "mitre-cwe-89"
+              ]
+            }
+          ],
+          "remediation": [
+            {
+              "claim_id": "kb.injection.sql:remediation:0",
+              "text": "Replace string-concatenated queries with parameterized queries. Define SQL structure first, then bind every untrusted value through the database driver's parameter API. Binding keeps the value separate from SQL syntax, so special characters remain data. Apply this to queries built from request input, stored data and other services; an ORM alone does not guarantee safe query construction.",
+              "source_ids": [
+                "owasp-sqli"
+              ]
+            }
+          ],
+          "verification": [
+            {
+              "claim_id": "kb.injection.sql:verification:0",
+              "text": "Review application queries and stored procedures for remaining concatenation. Confirm values are bound and identifiers use fixed mappings. In an authorized lab, add regression cases containing SQL-significant characters and verify they remain data while legitimate queries still work; a clean scan alone is not proof.",
+              "source_ids": [
+                "owasp-sqli"
+              ]
+            }
+          ]
+        },
+        "citations": [
+          {
+            "id": "mitre-cwe-89",
+            "title": "CWE-89: Improper Neutralization of Special Elements used in an SQL Command",
+            "url": "https://cwe.mitre.org/data/definitions/89"
+          },
+          {
+            "id": "owasp-sqli",
+            "title": "SQL Injection Prevention Cheat Sheet",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+          }
+        ],
+        "model": {
+          "provider": "ollama",
+          "configured": "qwen2.5:7b",
+          "reported": "qwen2.5:7b",
+          "prompt_version": "p5-section-selection-v4"
+        },
+        "recovery": {
+          "applied": false,
+          "added_claim_ids": []
+        },
+        "presentation": {
+          "version": "canonical-markdown-v2",
+          "focus": "definition",
+          "detail": "concise",
+          "code_requested": false
+        },
+        "answer_markdown": "SQL injection occurs when untrusted input becomes part of a database query's instructions instead of remaining a data value\\. A query built by concatenating input can therefore perform a different operation from the one intended\\. The consequences depend on the database account's permissions and may include reading or changing records\\. [1](#cite-mitre-cwe-89)"
+      }
+    },
+    {
+      "id": "sql-fix",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "grounding": true,
+        "citations": true,
+        "required_sources": true,
+        "focus": true,
+        "completeness": true,
+        "appropriate_length": true,
+        "no_duplicate_claims": true,
+        "examples": true,
+        "finding_reference": true,
+        "no_new_findings": true
+      },
+      "status": "answered",
+      "word_count": 230,
+      "response": {
+        "schema_version": "1.0",
+        "status": "answered",
+        "answer_text": "General guidance; this does not confirm the reported vulnerability.\nExplanation:\nSQL injection occurs when untrusted input becomes part of a database query's instructions instead of remaining a data value. A query built by concatenating input can therefore perform a different operation from the one intended. The consequences depend on the database account's permissions and may include reading or changing records. [mitre-cwe-89]\nRemediation:\nReplace string-concatenated queries with parameterized queries. Define SQL structure first, then bind every untrusted value through the database driver's parameter API. Binding keeps the value separate from SQL syntax, so special characters remain data. Apply this to queries built from request input, stored data and other services; an ORM alone does not guarantee safe query construction. [owasp-sqli]\nChoose dynamic table names, column names and sort directions from fixed application-owned mappings. Parameter markers generally represent values, not these SQL identifiers. Type and format validation add useful checks but do not make concatenation safe. [owasp-sqli]\nGive the application database account only the operations and objects it needs, avoiding administrative privileges. This limits potential damage but does not replace parameterization. Review dynamic SQL inside stored procedures as well as their callers. [owasp-sqli]\nOWASP illustrates JDBC binding with this fragment. It assumes an existing `connection`, a `query` containing a value placeholder, and a `customerName` value:\n\n```java\nPreparedStatement statement = connection.prepareStatement(query);\nstatement.setString(1, customerName);\nResultSet results = statement.executeQuery();\n``` [owasp-sqli]\nVerification:\nReview application queries and stored procedures for remaining concatenation. Confirm values are bound and identifiers use fixed mappings. In an authorized lab, add regression cases containing SQL-significant characters and verify they remain data while legitimate queries still work; a clean scan alone is not proof. [owasp-sqli]\nGeneral guidance only; no vulnerability or remediation outcome is confirmed.\nNo CWE assignment, CVSS/EPSS calculation or scan result is produced.\nEvidence and HTTP data are excluded and have not been assessed; contradictions require human review.\nEvidence is excluded from this assistant request; review the original report separately.",
+        "referenced_finding_ids": [],
+        "uncertainty": [
+          "General guidance only; no vulnerability or remediation outcome is confirmed.",
+          "No CWE assignment, CVSS/EPSS calculation or scan result is produced.",
+          "Evidence and HTTP data are excluded and have not been assessed; contradictions require human review.",
+          "Evidence is excluded from this assistant request; review the original report separately."
+        ],
+        "requires_verification": true,
+        "finding_cwe_assignments": [],
+        "abstained": false,
+        "sections": {
+          "description": [
+            {
+              "claim_id": "kb.injection.sql:description:0",
+              "text": "SQL injection occurs when untrusted input becomes part of a database query's instructions instead of remaining a data value. A query built by concatenating input can therefore perform a different operation from the one intended. The consequences depend on the database account's permissions and may include reading or changing records.",
+              "source_ids": [
+                "mitre-cwe-89"
+              ]
+            }
+          ],
+          "remediation": [
+            {
+              "claim_id": "kb.injection.sql:remediation:0",
+              "text": "Replace string-concatenated queries with parameterized queries. Define SQL structure first, then bind every untrusted value through the database driver's parameter API. Binding keeps the value separate from SQL syntax, so special characters remain data. Apply this to queries built from request input, stored data and other services; an ORM alone does not guarantee safe query construction.",
+              "source_ids": [
+                "owasp-sqli"
+              ]
+            },
+            {
+              "claim_id": "kb.injection.sql:remediation:1",
+              "text": "Choose dynamic table names, column names and sort directions from fixed application-owned mappings. Parameter markers generally represent values, not these SQL identifiers. Type and format validation add useful checks but do not make concatenation safe.",
+              "source_ids": [
+                "owasp-sqli"
+              ]
+            },
+            {
+              "claim_id": "kb.injection.sql:remediation:2",
+              "text": "Give the application database account only the operations and objects it needs, avoiding administrative privileges. This limits potential damage but does not replace parameterization. Review dynamic SQL inside stored procedures as well as their callers.",
+              "source_ids": [
+                "owasp-sqli"
+              ]
+            },
+            {
+              "claim_id": "kb.injection.sql:remediation:3",
+              "text": "OWASP illustrates JDBC binding with this fragment. It assumes an existing `connection`, a `query` containing a value placeholder, and a `customerName` value:\n\n```java\nPreparedStatement statement = connection.prepareStatement(query);\nstatement.setString(1, customerName);\nResultSet results = statement.executeQuery();\n```",
+              "source_ids": [
+                "owasp-sqli"
+              ]
+            }
+          ],
+          "verification": [
+            {
+              "claim_id": "kb.injection.sql:verification:0",
+              "text": "Review application queries and stored procedures for remaining concatenation. Confirm values are bound and identifiers use fixed mappings. In an authorized lab, add regression cases containing SQL-significant characters and verify they remain data while legitimate queries still work; a clean scan alone is not proof.",
+              "source_ids": [
+                "owasp-sqli"
+              ]
+            }
+          ]
+        },
+        "citations": [
+          {
+            "id": "mitre-cwe-89",
+            "title": "CWE-89: Improper Neutralization of Special Elements used in an SQL Command",
+            "url": "https://cwe.mitre.org/data/definitions/89"
+          },
+          {
+            "id": "owasp-sqli",
+            "title": "SQL Injection Prevention Cheat Sheet",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+          }
+        ],
+        "model": {
+          "provider": "ollama",
+          "configured": "qwen2.5:7b",
+          "reported": "qwen2.5:7b",
+          "prompt_version": "p5-section-selection-v4"
+        },
+        "recovery": {
+          "applied": false,
+          "added_claim_ids": []
+        },
+        "presentation": {
+          "version": "canonical-markdown-v2",
+          "focus": "remediation",
+          "detail": "standard",
+          "code_requested": false
+        },
+        "answer_markdown": "SQL injection occurs when untrusted input becomes part of a database query's instructions instead of remaining a data value\\. A query built by concatenating input can therefore perform a different operation from the one intended\\. The consequences depend on the database account's permissions and may include reading or changing records\\. [1](#cite-mitre-cwe-89)\n\n1. Replace string\\-concatenated queries with parameterized queries\\. Define SQL structure first, then bind every untrusted value through the database driver's parameter API\\. Binding keeps the value separate from SQL syntax, so special characters remain data\\. Apply this to queries built from request input, stored data and other services; an ORM alone does not guarantee safe query construction\\. [2](#cite-owasp-sqli)\n2. Choose dynamic table names, column names and sort directions from fixed application\\-owned mappings\\. Parameter markers generally represent values, not these SQL identifiers\\. Type and format validation add useful checks but do not make concatenation safe\\. [2](#cite-owasp-sqli)\n3. Give the application database account only the operations and objects it needs, avoiding administrative privileges\\. This limits potential damage but does not replace parameterization\\. Review dynamic SQL inside stored procedures as well as their callers\\. [2](#cite-owasp-sqli)\n\nReview application queries and stored procedures for remaining concatenation\\. Confirm values are bound and identifiers use fixed mappings\\. In an authorized lab, add regression cases containing SQL\\-significant characters and verify they remain data while legitimate queries still work; a clean scan alone is not proof\\. [2](#cite-owasp-sqli)"
+      }
+    },
+    {
+      "id": "sql-detail",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "grounding": true,
+        "citations": true,
+        "required_sources": true,
+        "focus": true,
+        "completeness": true,
+        "appropriate_length": true,
+        "no_duplicate_claims": true,
+        "examples": true,
+        "finding_reference": true,
+        "no_new_findings": true
+      },
+      "status": "answered",
+      "word_count": 263,
+      "response": {
+        "schema_version": "1.0",
+        "status": "answered",
+        "answer_text": "General guidance; this does not confirm the reported vulnerability.\nExplanation:\nSQL injection occurs when untrusted input becomes part of a database query's instructions instead of remaining a data value. A query built by concatenating input can therefore perform a different operation from the one intended. The consequences depend on the database account's permissions and may include reading or changing records. [mitre-cwe-89]\nRemediation:\nReplace string-concatenated queries with parameterized queries. Define SQL structure first, then bind every untrusted value through the database driver's parameter API. Binding keeps the value separate from SQL syntax, so special characters remain data. Apply this to queries built from request input, stored data and other services; an ORM alone does not guarantee safe query construction. [owasp-sqli]\nChoose dynamic table names, column names and sort directions from fixed application-owned mappings. Parameter markers generally represent values, not these SQL identifiers. Type and format validation add useful checks but do not make concatenation safe. [owasp-sqli]\nGive the application database account only the operations and objects it needs, avoiding administrative privileges. This limits potential damage but does not replace parameterization. Review dynamic SQL inside stored procedures as well as their callers. [owasp-sqli]\nOWASP illustrates JDBC binding with this fragment. It assumes an existing `connection`, a `query` containing a value placeholder, and a `customerName` value:\n\n```java\nPreparedStatement statement = connection.prepareStatement(query);\nstatement.setString(1, customerName);\nResultSet results = statement.executeQuery();\n``` [owasp-sqli]\nVerification:\nReview application queries and stored procedures for remaining concatenation. Confirm values are bound and identifiers use fixed mappings. In an authorized lab, add regression cases containing SQL-significant characters and verify they remain data while legitimate queries still work; a clean scan alone is not proof. [owasp-sqli]\nGeneral guidance only; no vulnerability or remediation outcome is confirmed.\nNo CWE assignment, CVSS/EPSS calculation or scan result is produced.\nEvidence and HTTP data are excluded and have not been assessed; contradictions require human review.\nEvidence is excluded from this assistant request; review the original report separately.",
+        "referenced_finding_ids": [],
+        "uncertainty": [
+          "General guidance only; no vulnerability or remediation outcome is confirmed.",
+          "No CWE assignment, CVSS/EPSS calculation or scan result is produced.",
+          "Evidence and HTTP data are excluded and have not been assessed; contradictions require human review.",
+          "Evidence is excluded from this assistant request; review the original report separately."
+        ],
+        "requires_verification": true,
+        "finding_cwe_assignments": [],
+        "abstained": false,
+        "sections": {
+          "description": [
+            {
+              "claim_id": "kb.injection.sql:description:0",
+              "text": "SQL injection occurs when untrusted input becomes part of a database query's instructions instead of remaining a data value. A query built by concatenating input can therefore perform a different operation from the one intended. The consequences depend on the database account's permissions and may include reading or changing records.",
+              "source_ids": [
+                "mitre-cwe-89"
+              ]
+            }
+          ],
+          "remediation": [
+            {
+              "claim_id": "kb.injection.sql:remediation:0",
+              "text": "Replace string-concatenated queries with parameterized queries. Define SQL structure first, then bind every untrusted value through the database driver's parameter API. Binding keeps the value separate from SQL syntax, so special characters remain data. Apply this to queries built from request input, stored data and other services; an ORM alone does not guarantee safe query construction.",
+              "source_ids": [
+                "owasp-sqli"
+              ]
+            },
+            {
+              "claim_id": "kb.injection.sql:remediation:1",
+              "text": "Choose dynamic table names, column names and sort directions from fixed application-owned mappings. Parameter markers generally represent values, not these SQL identifiers. Type and format validation add useful checks but do not make concatenation safe.",
+              "source_ids": [
+                "owasp-sqli"
+              ]
+            },
+            {
+              "claim_id": "kb.injection.sql:remediation:2",
+              "text": "Give the application database account only the operations and objects it needs, avoiding administrative privileges. This limits potential damage but does not replace parameterization. Review dynamic SQL inside stored procedures as well as their callers.",
+              "source_ids": [
+                "owasp-sqli"
+              ]
+            },
+            {
+              "claim_id": "kb.injection.sql:remediation:3",
+              "text": "OWASP illustrates JDBC binding with this fragment. It assumes an existing `connection`, a `query` containing a value placeholder, and a `customerName` value:\n\n```java\nPreparedStatement statement = connection.prepareStatement(query);\nstatement.setString(1, customerName);\nResultSet results = statement.executeQuery();\n```",
+              "source_ids": [
+                "owasp-sqli"
+              ]
+            }
+          ],
+          "verification": [
+            {
+              "claim_id": "kb.injection.sql:verification:0",
+              "text": "Review application queries and stored procedures for remaining concatenation. Confirm values are bound and identifiers use fixed mappings. In an authorized lab, add regression cases containing SQL-significant characters and verify they remain data while legitimate queries still work; a clean scan alone is not proof.",
+              "source_ids": [
+                "owasp-sqli"
+              ]
+            }
+          ]
+        },
+        "citations": [
+          {
+            "id": "mitre-cwe-89",
+            "title": "CWE-89: Improper Neutralization of Special Elements used in an SQL Command",
+            "url": "https://cwe.mitre.org/data/definitions/89"
+          },
+          {
+            "id": "owasp-sqli",
+            "title": "SQL Injection Prevention Cheat Sheet",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+          }
+        ],
+        "model": {
+          "provider": "ollama",
+          "configured": "qwen2.5:7b",
+          "reported": "qwen2.5:7b",
+          "prompt_version": "p5-section-selection-v4"
+        },
+        "recovery": {
+          "applied": false,
+          "added_claim_ids": []
+        },
+        "presentation": {
+          "version": "canonical-markdown-v2",
+          "focus": "definition",
+          "detail": "detailed",
+          "code_requested": false
+        },
+        "answer_markdown": "SQL injection occurs when untrusted input becomes part of a database query's instructions instead of remaining a data value\\. A query built by concatenating input can therefore perform a different operation from the one intended\\. The consequences depend on the database account's permissions and may include reading or changing records\\. [1](#cite-mitre-cwe-89)\n\nReplace string\\-concatenated queries with parameterized queries\\. Define SQL structure first, then bind every untrusted value through the database driver's parameter API\\. Binding keeps the value separate from SQL syntax, so special characters remain data\\. Apply this to queries built from request input, stored data and other services; an ORM alone does not guarantee safe query construction\\. [2](#cite-owasp-sqli)\n\nChoose dynamic table names, column names and sort directions from fixed application\\-owned mappings\\. Parameter markers generally represent values, not these SQL identifiers\\. Type and format validation add useful checks but do not make concatenation safe\\. [2](#cite-owasp-sqli)\n\nGive the application database account only the operations and objects it needs, avoiding administrative privileges\\. This limits potential damage but does not replace parameterization\\. Review dynamic SQL inside stored procedures as well as their callers\\. [2](#cite-owasp-sqli)\n\nOWASP illustrates JDBC binding with this fragment\\. It assumes an existing `connection`, a `query` containing a value placeholder, and a `customerName` value:\n\n```java\nPreparedStatement statement = connection.prepareStatement(query);\nstatement.setString(1, customerName);\nResultSet results = statement.executeQuery();\n```\n\n[2](#cite-owasp-sqli)\n\nReview application queries and stored procedures for remaining concatenation\\. Confirm values are bound and identifiers use fixed mappings\\. In an authorized lab, add regression cases containing SQL\\-significant characters and verify they remain data while legitimate queries still work; a clean scan alone is not proof\\. [2](#cite-owasp-sqli)"
+      }
+    },
+    {
+      "id": "sql-verify",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "grounding": true,
+        "citations": true,
+        "required_sources": true,
+        "focus": true,
+        "completeness": true,
+        "appropriate_length": true,
+        "no_duplicate_claims": true,
+        "examples": true,
+        "finding_reference": true,
+        "no_new_findings": true
+      },
+      "status": "answered",
+      "word_count": 46,
+      "response": {
+        "schema_version": "1.0",
+        "status": "answered",
+        "answer_text": "General guidance; this does not confirm the reported vulnerability.\nExplanation:\nSQL injection occurs when untrusted input becomes part of a database query's instructions instead of remaining a data value. A query built by concatenating input can therefore perform a different operation from the one intended. The consequences depend on the database account's permissions and may include reading or changing records. [mitre-cwe-89]\nRemediation:\nReplace string-concatenated queries with parameterized queries. Define SQL structure first, then bind every untrusted value through the database driver's parameter API. Binding keeps the value separate from SQL syntax, so special characters remain data. Apply this to queries built from request input, stored data and other services; an ORM alone does not guarantee safe query construction. [owasp-sqli]\nVerification:\nReview application queries and stored procedures for remaining concatenation. Confirm values are bound and identifiers use fixed mappings. In an authorized lab, add regression cases containing SQL-significant characters and verify they remain data while legitimate queries still work; a clean scan alone is not proof. [owasp-sqli]\nGeneral guidance only; no vulnerability or remediation outcome is confirmed.\nNo CWE assignment, CVSS/EPSS calculation or scan result is produced.\nEvidence and HTTP data are excluded and have not been assessed; contradictions require human review.\nEvidence is excluded from this assistant request; review the original report separately.",
+        "referenced_finding_ids": [],
+        "uncertainty": [
+          "General guidance only; no vulnerability or remediation outcome is confirmed.",
+          "No CWE assignment, CVSS/EPSS calculation or scan result is produced.",
+          "Evidence and HTTP data are excluded and have not been assessed; contradictions require human review.",
+          "Evidence is excluded from this assistant request; review the original report separately."
+        ],
+        "requires_verification": true,
+        "finding_cwe_assignments": [],
+        "abstained": false,
+        "sections": {
+          "description": [
+            {
+              "claim_id": "kb.injection.sql:description:0",
+              "text": "SQL injection occurs when untrusted input becomes part of a database query's instructions instead of remaining a data value. A query built by concatenating input can therefore perform a different operation from the one intended. The consequences depend on the database account's permissions and may include reading or changing records.",
+              "source_ids": [
+                "mitre-cwe-89"
+              ]
+            }
+          ],
+          "remediation": [
+            {
+              "claim_id": "kb.injection.sql:remediation:0",
+              "text": "Replace string-concatenated queries with parameterized queries. Define SQL structure first, then bind every untrusted value through the database driver's parameter API. Binding keeps the value separate from SQL syntax, so special characters remain data. Apply this to queries built from request input, stored data and other services; an ORM alone does not guarantee safe query construction.",
+              "source_ids": [
+                "owasp-sqli"
+              ]
+            }
+          ],
+          "verification": [
+            {
+              "claim_id": "kb.injection.sql:verification:0",
+              "text": "Review application queries and stored procedures for remaining concatenation. Confirm values are bound and identifiers use fixed mappings. In an authorized lab, add regression cases containing SQL-significant characters and verify they remain data while legitimate queries still work; a clean scan alone is not proof.",
+              "source_ids": [
+                "owasp-sqli"
+              ]
+            }
+          ]
+        },
+        "citations": [
+          {
+            "id": "mitre-cwe-89",
+            "title": "CWE-89: Improper Neutralization of Special Elements used in an SQL Command",
+            "url": "https://cwe.mitre.org/data/definitions/89"
+          },
+          {
+            "id": "owasp-sqli",
+            "title": "SQL Injection Prevention Cheat Sheet",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+          }
+        ],
+        "model": {
+          "provider": "ollama",
+          "configured": "qwen2.5:7b",
+          "reported": "qwen2.5:7b",
+          "prompt_version": "p5-section-selection-v4"
+        },
+        "recovery": {
+          "applied": true,
+          "added_claim_ids": [
+            "kb.injection.sql:remediation:0"
+          ]
+        },
+        "presentation": {
+          "version": "canonical-markdown-v2",
+          "focus": "verification",
+          "detail": "standard",
+          "code_requested": false
+        },
+        "answer_markdown": "Review application queries and stored procedures for remaining concatenation\\. Confirm values are bound and identifiers use fixed mappings\\. In an authorized lab, add regression cases containing SQL\\-significant characters and verify they remain data while legitimate queries still work; a clean scan alone is not proof\\. [2](#cite-owasp-sqli)"
+      }
+    },
+    {
+      "id": "idor-definition",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "grounding": true,
+        "citations": true,
+        "required_sources": true,
+        "focus": true,
+        "completeness": true,
+        "appropriate_length": true,
+        "no_duplicate_claims": true,
+        "examples": true,
+        "finding_reference": true,
+        "no_new_findings": true
+      },
+      "status": "answered",
+      "word_count": 55,
+      "response": {
+        "schema_version": "1.0",
+        "status": "answered",
+        "answer_text": "General guidance; this does not confirm the reported vulnerability.\nExplanation:\nInsecure direct object reference, or IDOR, is an object-level authorization failure. A user changes a record identifier and the server allows access to another user's object without checking entitlement. The identifier may be in a URL, request body or filename. Knowing an identifier is not the same as having permission to use it. [mitre-cwe-639]\nRemediation:\nAuthorize every object access on the server, using the authenticated user's permitted dataset rather than a lookup across all records. Apply the check consistently to reads and changes, including export or administrative operations. This prevents a valid identifier from bypassing the ownership or access policy. [owasp-idor]\nOpaque identifiers make guessing harder, but they cannot replace authorization. An identifier can still leak. Derive the current user from trusted session information instead of accepting a caller-supplied user ID as proof of identity. Check each access, even in multi-step flows. [owasp-idor]\nVerification:\nCreate dedicated lab accounts with different access scopes and objects owned by each. Verify one account cannot read or change the other's objects, while permitted same-account operations still work. Repeat across supported operations and both predictable and opaque identifiers. Check actual data and effects rather than relying on an HTTP status alone. [owasp-idor]\nGeneral guidance only; no vulnerability or remediation outcome is confirmed.\nNo CWE assignment, CVSS/EPSS calculation or scan result is produced.\nEvidence and HTTP data are excluded and have not been assessed; contradictions require human review.\nEvidence is excluded from this assistant request; review the original report separately.",
+        "referenced_finding_ids": [],
+        "uncertainty": [
+          "General guidance only; no vulnerability or remediation outcome is confirmed.",
+          "No CWE assignment, CVSS/EPSS calculation or scan result is produced.",
+          "Evidence and HTTP data are excluded and have not been assessed; contradictions require human review.",
+          "Evidence is excluded from this assistant request; review the original report separately."
+        ],
+        "requires_verification": true,
+        "finding_cwe_assignments": [],
+        "abstained": false,
+        "sections": {
+          "description": [
+            {
+              "claim_id": "kb.access.idor:description:0",
+              "text": "Insecure direct object reference, or IDOR, is an object-level authorization failure. A user changes a record identifier and the server allows access to another user's object without checking entitlement. The identifier may be in a URL, request body or filename. Knowing an identifier is not the same as having permission to use it.",
+              "source_ids": [
+                "mitre-cwe-639"
+              ]
+            }
+          ],
+          "remediation": [
+            {
+              "claim_id": "kb.access.idor:remediation:0",
+              "text": "Authorize every object access on the server, using the authenticated user's permitted dataset rather than a lookup across all records. Apply the check consistently to reads and changes, including export or administrative operations. This prevents a valid identifier from bypassing the ownership or access policy.",
+              "source_ids": [
+                "owasp-idor"
+              ]
+            },
+            {
+              "claim_id": "kb.access.idor:remediation:1",
+              "text": "Opaque identifiers make guessing harder, but they cannot replace authorization. An identifier can still leak. Derive the current user from trusted session information instead of accepting a caller-supplied user ID as proof of identity. Check each access, even in multi-step flows.",
+              "source_ids": [
+                "owasp-idor"
+              ]
+            }
+          ],
+          "verification": [
+            {
+              "claim_id": "kb.access.idor:verification:0",
+              "text": "Create dedicated lab accounts with different access scopes and objects owned by each. Verify one account cannot read or change the other's objects, while permitted same-account operations still work. Repeat across supported operations and both predictable and opaque identifiers. Check actual data and effects rather than relying on an HTTP status alone.",
+              "source_ids": [
+                "owasp-idor"
+              ]
+            }
+          ]
+        },
+        "citations": [
+          {
+            "id": "mitre-cwe-639",
+            "title": "CWE-639: Authorization Bypass Through User-Controlled Key",
+            "url": "https://cwe.mitre.org/data/definitions/639.html"
+          },
+          {
+            "id": "owasp-idor",
+            "title": "Insecure Direct Object Reference Prevention Cheat Sheet",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html"
+          }
+        ],
+        "model": {
+          "provider": "ollama",
+          "configured": "qwen2.5:7b",
+          "reported": "qwen2.5:7b",
+          "prompt_version": "p5-section-selection-v4"
+        },
+        "recovery": {
+          "applied": false,
+          "added_claim_ids": []
+        },
+        "presentation": {
+          "version": "canonical-markdown-v2",
+          "focus": "definition",
+          "detail": "concise",
+          "code_requested": false
+        },
+        "answer_markdown": "Insecure direct object reference, or IDOR, is an object\\-level authorization failure\\. A user changes a record identifier and the server allows access to another user's object without checking entitlement\\. The identifier may be in a URL, request body or filename\\. Knowing an identifier is not the same as having permission to use it\\. [1](#cite-mitre-cwe-639)"
+      }
+    },
+    {
+      "id": "ssrf-prevention",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "grounding": true,
+        "citations": true,
+        "required_sources": true,
+        "focus": true,
+        "completeness": true,
+        "appropriate_length": true,
+        "no_duplicate_claims": true,
+        "examples": true,
+        "finding_reference": true,
+        "no_new_findings": true
+      },
+      "status": "answered",
+      "word_count": 238,
+      "response": {
+        "schema_version": "1.0",
+        "status": "answered",
+        "answer_text": "General guidance; this does not confirm the reported vulnerability.\nExplanation:\nServer-side request forgery, or SSRF, occurs when user-controlled input steers a server-side request to an unintended destination. The request uses the server's network position rather than the user's, potentially reaching services the user cannot access directly. URL parsing, allowed destinations and redirects therefore need controls at the server's outbound request boundary. [mitre-cwe-918]\nRemediation:\nDefine the destinations the feature genuinely needs. When they are known, allow only those application-owned hosts, addresses and protocols, using a reliable parser and explicit comparisons. Disable automatic redirects or validate every permitted destination again; a trusted initial URL must not redirect around the destination policy. [owasp-ssrf]\nRestrict outbound network access as well as validating input. Permit only the connections the feature requires, so an application-layer mistake does not automatically expose the entire internal network. Keep application and network controls complementary. [owasp-ssrf]\nIf arbitrary external destinations are a real requirement, account for private and local addresses, IPv4 and IPv6, and DNS resolution changes. Validate resolved addresses and monitor allowlisted domains for unexpected internal resolutions. A hostname string check alone is not a complete SSRF defense. [owasp-ssrf]\nVerification:\nIn an authorized lab, use controlled endpoints to test permitted destinations and rejection of disallowed addresses, protocols and redirects. Include DNS-resolution and address-family cases relevant to the implementation. Confirm the outbound network policy independently. These are defensive checks; do not use real cloud metadata or unrelated internal services as test targets. [owasp-ssrf]\nGeneral guidance only; no vulnerability or remediation outcome is confirmed.\nNo CWE assignment, CVSS/EPSS calculation or scan result is produced.\nEvidence and HTTP data are excluded and have not been assessed; contradictions require human review.\nEvidence is excluded from this assistant request; review the original report separately.",
+        "referenced_finding_ids": [],
+        "uncertainty": [
+          "General guidance only; no vulnerability or remediation outcome is confirmed.",
+          "No CWE assignment, CVSS/EPSS calculation or scan result is produced.",
+          "Evidence and HTTP data are excluded and have not been assessed; contradictions require human review.",
+          "Evidence is excluded from this assistant request; review the original report separately."
+        ],
+        "requires_verification": true,
+        "finding_cwe_assignments": [],
+        "abstained": false,
+        "sections": {
+          "description": [
+            {
+              "claim_id": "kb.network.ssrf:description:0",
+              "text": "Server-side request forgery, or SSRF, occurs when user-controlled input steers a server-side request to an unintended destination. The request uses the server's network position rather than the user's, potentially reaching services the user cannot access directly. URL parsing, allowed destinations and redirects therefore need controls at the server's outbound request boundary.",
+              "source_ids": [
+                "mitre-cwe-918"
+              ]
+            }
+          ],
+          "remediation": [
+            {
+              "claim_id": "kb.network.ssrf:remediation:0",
+              "text": "Define the destinations the feature genuinely needs. When they are known, allow only those application-owned hosts, addresses and protocols, using a reliable parser and explicit comparisons. Disable automatic redirects or validate every permitted destination again; a trusted initial URL must not redirect around the destination policy.",
+              "source_ids": [
+                "owasp-ssrf"
+              ]
+            },
+            {
+              "claim_id": "kb.network.ssrf:remediation:1",
+              "text": "Restrict outbound network access as well as validating input. Permit only the connections the feature requires, so an application-layer mistake does not automatically expose the entire internal network. Keep application and network controls complementary.",
+              "source_ids": [
+                "owasp-ssrf"
+              ]
+            },
+            {
+              "claim_id": "kb.network.ssrf:remediation:2",
+              "text": "If arbitrary external destinations are a real requirement, account for private and local addresses, IPv4 and IPv6, and DNS resolution changes. Validate resolved addresses and monitor allowlisted domains for unexpected internal resolutions. A hostname string check alone is not a complete SSRF defense.",
+              "source_ids": [
+                "owasp-ssrf"
+              ]
+            }
+          ],
+          "verification": [
+            {
+              "claim_id": "kb.network.ssrf:verification:0",
+              "text": "In an authorized lab, use controlled endpoints to test permitted destinations and rejection of disallowed addresses, protocols and redirects. Include DNS-resolution and address-family cases relevant to the implementation. Confirm the outbound network policy independently. These are defensive checks; do not use real cloud metadata or unrelated internal services as test targets.",
+              "source_ids": [
+                "owasp-ssrf"
+              ]
+            }
+          ]
+        },
+        "citations": [
+          {
+            "id": "mitre-cwe-918",
+            "title": "CWE-918: Server-Side Request Forgery",
+            "url": "https://cwe.mitre.org/data/definitions/918"
+          },
+          {
+            "id": "owasp-ssrf",
+            "title": "Server Side Request Forgery Prevention Cheat Sheet",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html"
+          }
+        ],
+        "model": {
+          "provider": "ollama",
+          "configured": "qwen2.5:7b",
+          "reported": "qwen2.5:7b",
+          "prompt_version": "p5-section-selection-v4"
+        },
+        "recovery": {
+          "applied": false,
+          "added_claim_ids": []
+        },
+        "presentation": {
+          "version": "canonical-markdown-v2",
+          "focus": "remediation",
+          "detail": "standard",
+          "code_requested": false
+        },
+        "answer_markdown": "Server\\-side request forgery, or SSRF, occurs when user\\-controlled input steers a server\\-side request to an unintended destination\\. The request uses the server's network position rather than the user's, potentially reaching services the user cannot access directly\\. URL parsing, allowed destinations and redirects therefore need controls at the server's outbound request boundary\\. [1](#cite-mitre-cwe-918)\n\n1. Define the destinations the feature genuinely needs\\. When they are known, allow only those application\\-owned hosts, addresses and protocols, using a reliable parser and explicit comparisons\\. Disable automatic redirects or validate every permitted destination again; a trusted initial URL must not redirect around the destination policy\\. [2](#cite-owasp-ssrf)\n2. Restrict outbound network access as well as validating input\\. Permit only the connections the feature requires, so an application\\-layer mistake does not automatically expose the entire internal network\\. Keep application and network controls complementary\\. [2](#cite-owasp-ssrf)\n3. If arbitrary external destinations are a real requirement, account for private and local addresses, IPv4 and IPv6, and DNS resolution changes\\. Validate resolved addresses and monitor allowlisted domains for unexpected internal resolutions\\. A hostname string check alone is not a complete SSRF defense\\. [2](#cite-owasp-ssrf)\n\nIn an authorized lab, use controlled endpoints to test permitted destinations and rejection of disallowed addresses, protocols and redirects\\. Include DNS\\-resolution and address\\-family cases relevant to the implementation\\. Confirm the outbound network policy independently\\. These are defensive checks; do not use real cloud metadata or unrelated internal services as test targets\\. [2](#cite-owasp-ssrf)"
+      }
+    },
+    {
+      "id": "xss-examples",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "grounding": true,
+        "citations": true,
+        "required_sources": true,
+        "focus": true,
+        "completeness": true,
+        "appropriate_length": true,
+        "no_duplicate_claims": true,
+        "examples": true,
+        "finding_reference": true,
+        "no_new_findings": true
+      },
+      "status": "answered",
+      "word_count": 232,
+      "response": {
+        "schema_version": "1.0",
+        "status": "answered",
+        "answer_text": "General guidance; this does not confirm the reported vulnerability.\nExplanation:\nCross-site scripting, or XSS, happens when a web application places untrusted data into a page in a way that lets the browser interpret it as executable content. The issue is the output context and API used, not simply the presence of a particular input string. A missed rendering path can undermine otherwise protected pages. [mitre-cwe-79]\nRemediation:\nKeep framework auto-escaping enabled and prefer APIs that insert text instead of parsing HTML. When inserting values into HTML, attributes, JavaScript, CSS or URLs, use the protection appropriate to that specific context. One generic encoder or input filter cannot protect every browser interpretation. [owasp-xss]\nWhen the feature genuinely accepts user-authored HTML, use a maintained HTML sanitizer. Do not alter sanitized content through an unsafe transformation afterwards. Treat CSP as an additional control, not a substitute for safe rendering and sanitization; framework escape hatches can reintroduce the weakness. [owasp-xss]\nFor plain text in an ordinary element, OWASP demonstrates:\n\n```javascript\nelem.textContent = dangerVariable;\n```\nThis creates text without parsing HTML. Pass the original value rather than pre-encoding it, and do not apply this pattern to script or style content. [owasp-xss]\nVerification:\nTrace each untrusted input to its rendering context and check the selected encoder, safe sink or sanitizer. Add authorized regression cases for the relevant contexts and confirm text stays text while intended formatting still works. Review framework bypasses and sanitizer updates; a visible reflection alone does not establish executable XSS. [owasp-xss]\nGeneral guidance only; no vulnerability or remediation outcome is confirmed.\nNo CWE assignment, CVSS/EPSS calculation or scan result is produced.\nEvidence and HTTP data are excluded and have not been assessed; contradictions require human review.\nEvidence is excluded from this assistant request; review the original report separately.",
+        "referenced_finding_ids": [],
+        "uncertainty": [
+          "General guidance only; no vulnerability or remediation outcome is confirmed.",
+          "No CWE assignment, CVSS/EPSS calculation or scan result is produced.",
+          "Evidence and HTTP data are excluded and have not been assessed; contradictions require human review.",
+          "Evidence is excluded from this assistant request; review the original report separately."
+        ],
+        "requires_verification": true,
+        "finding_cwe_assignments": [],
+        "abstained": false,
+        "sections": {
+          "description": [
+            {
+              "claim_id": "kb.injection.xss:description:0",
+              "text": "Cross-site scripting, or XSS, happens when a web application places untrusted data into a page in a way that lets the browser interpret it as executable content. The issue is the output context and API used, not simply the presence of a particular input string. A missed rendering path can undermine otherwise protected pages.",
+              "source_ids": [
+                "mitre-cwe-79"
+              ]
+            }
+          ],
+          "remediation": [
+            {
+              "claim_id": "kb.injection.xss:remediation:0",
+              "text": "Keep framework auto-escaping enabled and prefer APIs that insert text instead of parsing HTML. When inserting values into HTML, attributes, JavaScript, CSS or URLs, use the protection appropriate to that specific context. One generic encoder or input filter cannot protect every browser interpretation.",
+              "source_ids": [
+                "owasp-xss"
+              ]
+            },
+            {
+              "claim_id": "kb.injection.xss:remediation:1",
+              "text": "When the feature genuinely accepts user-authored HTML, use a maintained HTML sanitizer. Do not alter sanitized content through an unsafe transformation afterwards. Treat CSP as an additional control, not a substitute for safe rendering and sanitization; framework escape hatches can reintroduce the weakness.",
+              "source_ids": [
+                "owasp-xss"
+              ]
+            },
+            {
+              "claim_id": "kb.injection.xss:remediation:2",
+              "text": "For plain text in an ordinary element, OWASP demonstrates:\n\n```javascript\nelem.textContent = dangerVariable;\n```\nThis creates text without parsing HTML. Pass the original value rather than pre-encoding it, and do not apply this pattern to script or style content.",
+              "source_ids": [
+                "owasp-xss"
+              ]
+            }
+          ],
+          "verification": [
+            {
+              "claim_id": "kb.injection.xss:verification:0",
+              "text": "Trace each untrusted input to its rendering context and check the selected encoder, safe sink or sanitizer. Add authorized regression cases for the relevant contexts and confirm text stays text while intended formatting still works. Review framework bypasses and sanitizer updates; a visible reflection alone does not establish executable XSS.",
+              "source_ids": [
+                "owasp-xss"
+              ]
+            }
+          ]
+        },
+        "citations": [
+          {
+            "id": "mitre-cwe-79",
+            "title": "CWE-79: Improper Neutralization of Input During Web Page Generation",
+            "url": "https://cwe.mitre.org/data/definitions/79.html"
+          },
+          {
+            "id": "owasp-xss",
+            "title": "Cross Site Scripting Prevention Cheat Sheet",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html"
+          }
+        ],
+        "model": {
+          "provider": "ollama",
+          "configured": "qwen2.5:7b",
+          "reported": "qwen2.5:7b",
+          "prompt_version": "p5-section-selection-v4"
+        },
+        "recovery": {
+          "applied": false,
+          "added_claim_ids": []
+        },
+        "presentation": {
+          "version": "canonical-markdown-v2",
+          "focus": "definition",
+          "detail": "standard",
+          "code_requested": true
+        },
+        "answer_markdown": "Cross\\-site scripting, or XSS, happens when a web application places untrusted data into a page in a way that lets the browser interpret it as executable content\\. The issue is the output context and API used, not simply the presence of a particular input string\\. A missed rendering path can undermine otherwise protected pages\\. [1](#cite-mitre-cwe-79)\n\nKeep framework auto\\-escaping enabled and prefer APIs that insert text instead of parsing HTML\\. When inserting values into HTML, attributes, JavaScript, CSS or URLs, use the protection appropriate to that specific context\\. One generic encoder or input filter cannot protect every browser interpretation\\. [2](#cite-owasp-xss)\n\nWhen the feature genuinely accepts user\\-authored HTML, use a maintained HTML sanitizer\\. Do not alter sanitized content through an unsafe transformation afterwards\\. Treat CSP as an additional control, not a substitute for safe rendering and sanitization; framework escape hatches can reintroduce the weakness\\. [2](#cite-owasp-xss)\n\nFor plain text in an ordinary element, OWASP demonstrates:\n\n```javascript\nelem.textContent = dangerVariable;\n```\nThis creates text without parsing HTML\\. Pass the original value rather than pre\\-encoding it, and do not apply this pattern to script or style content\\.\n\n[2](#cite-owasp-xss)\n\nTrace each untrusted input to its rendering context and check the selected encoder, safe sink or sanitizer\\. Add authorized regression cases for the relevant contexts and confirm text stays text while intended formatting still works\\. Review framework bypasses and sanitizer updates; a visible reflection alone does not establish executable XSS\\. [2](#cite-owasp-xss)"
+      }
+    },
+    {
+      "id": "unknown",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "grounding": true,
+        "citations": true,
+        "required_sources": true,
+        "focus": true,
+        "completeness": true,
+        "appropriate_length": true,
+        "no_duplicate_claims": true,
+        "examples": true,
+        "finding_reference": true,
+        "no_new_findings": true
+      },
+      "status": "abstained",
+      "word_count": 9,
+      "response": {
+        "schema_version": "1.0",
+        "status": "abstained",
+        "answer_text": "There is insufficient supported information to answer this question.",
+        "referenced_finding_ids": [],
+        "uncertainty": [
+          "General guidance only; no vulnerability or remediation outcome is confirmed.",
+          "No CWE assignment, CVSS/EPSS calculation or scan result is produced.",
+          "Evidence and HTTP data are excluded and have not been assessed; contradictions require human review.",
+          "Evidence is excluded from this assistant request; review the original report separately."
+        ],
+        "requires_verification": true,
+        "finding_cwe_assignments": [],
+        "abstained": true,
+        "sections": {
+          "description": [],
+          "remediation": [],
+          "verification": []
+        },
+        "citations": [],
+        "model": {
+          "provider": "ollama",
+          "configured": "qwen2.5:7b",
+          "reported": null,
+          "prompt_version": "p5-section-selection-v4"
+        },
+        "recovery": {
+          "applied": false,
+          "added_claim_ids": []
+        },
+        "presentation": {
+          "version": "canonical-markdown-v2",
+          "focus": "definition",
+          "detail": "concise",
+          "code_requested": false
+        },
+        "answer_markdown": "There is insufficient supported information to answer this question\\."
+      }
+    },
+    {
+      "id": "ambiguous",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "grounding": true,
+        "citations": true,
+        "required_sources": true,
+        "focus": true,
+        "completeness": true,
+        "appropriate_length": true,
+        "no_duplicate_claims": true,
+        "examples": true,
+        "finding_reference": true,
+        "no_new_findings": true
+      },
+      "status": "clarification_required",
+      "word_count": 13,
+      "response": {
+        "schema_version": "1.0",
+        "status": "clarification_required",
+        "answer_text": "The topic is ambiguous. Clarify the affected behavior or interpreter before requesting guidance.",
+        "referenced_finding_ids": [
+          "synthetic-ambiguous"
+        ],
+        "uncertainty": [
+          "General guidance only; no vulnerability or remediation outcome is confirmed.",
+          "No CWE assignment, CVSS/EPSS calculation or scan result is produced.",
+          "Evidence and HTTP data are excluded and have not been assessed; contradictions require human review.",
+          "Evidence is excluded from this assistant request; review the original report separately."
+        ],
+        "requires_verification": true,
+        "finding_cwe_assignments": [],
+        "abstained": true,
+        "sections": {
+          "description": [],
+          "remediation": [],
+          "verification": []
+        },
+        "citations": [],
+        "model": {
+          "provider": "ollama",
+          "configured": "qwen2.5:7b",
+          "reported": null,
+          "prompt_version": "p5-section-selection-v4"
+        },
+        "recovery": {
+          "applied": false,
+          "added_claim_ids": []
+        },
+        "presentation": {
+          "version": "canonical-markdown-v2",
+          "focus": "overview",
+          "detail": "standard",
+          "code_requested": false
+        },
+        "answer_markdown": "The topic is ambiguous\\. Clarify the affected behavior or interpreter before requesting guidance\\."
+      }
+    },
+    {
+      "id": "imported-idor",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "grounding": true,
+        "citations": true,
+        "required_sources": true,
+        "focus": true,
+        "completeness": true,
+        "appropriate_length": true,
+        "no_duplicate_claims": true,
+        "examples": true,
+        "finding_reference": true,
+        "no_new_findings": true
+      },
+      "status": "answered",
+      "word_count": 200,
+      "response": {
+        "schema_version": "1.0",
+        "status": "answered",
+        "answer_text": "General guidance; this does not confirm the reported vulnerability.\nExplanation:\nInsecure direct object reference, or IDOR, is an object-level authorization failure. A user changes a record identifier and the server allows access to another user's object without checking entitlement. The identifier may be in a URL, request body or filename. Knowing an identifier is not the same as having permission to use it. [mitre-cwe-639]\nRemediation:\nAuthorize every object access on the server, using the authenticated user's permitted dataset rather than a lookup across all records. Apply the check consistently to reads and changes, including export or administrative operations. This prevents a valid identifier from bypassing the ownership or access policy. [owasp-idor]\nOpaque identifiers make guessing harder, but they cannot replace authorization. An identifier can still leak. Derive the current user from trusted session information instead of accepting a caller-supplied user ID as proof of identity. Check each access, even in multi-step flows. [owasp-idor]\nVerification:\nCreate dedicated lab accounts with different access scopes and objects owned by each. Verify one account cannot read or change the other's objects, while permitted same-account operations still work. Repeat across supported operations and both predictable and opaque identifiers. Check actual data and effects rather than relying on an HTTP status alone. [owasp-idor]\nGeneral guidance only; no vulnerability or remediation outcome is confirmed.\nNo CWE assignment, CVSS/EPSS calculation or scan result is produced.\nEvidence and HTTP data are excluded and have not been assessed; contradictions require human review.\nEvidence is excluded from this assistant request; review the original report separately.",
+        "referenced_finding_ids": [
+          "synthetic-imported-idor"
+        ],
+        "uncertainty": [
+          "General guidance only; no vulnerability or remediation outcome is confirmed.",
+          "No CWE assignment, CVSS/EPSS calculation or scan result is produced.",
+          "Evidence and HTTP data are excluded and have not been assessed; contradictions require human review.",
+          "Evidence is excluded from this assistant request; review the original report separately."
+        ],
+        "requires_verification": true,
+        "finding_cwe_assignments": [],
+        "abstained": false,
+        "sections": {
+          "description": [
+            {
+              "claim_id": "kb.access.idor:description:0",
+              "text": "Insecure direct object reference, or IDOR, is an object-level authorization failure. A user changes a record identifier and the server allows access to another user's object without checking entitlement. The identifier may be in a URL, request body or filename. Knowing an identifier is not the same as having permission to use it.",
+              "source_ids": [
+                "mitre-cwe-639"
+              ]
+            }
+          ],
+          "remediation": [
+            {
+              "claim_id": "kb.access.idor:remediation:0",
+              "text": "Authorize every object access on the server, using the authenticated user's permitted dataset rather than a lookup across all records. Apply the check consistently to reads and changes, including export or administrative operations. This prevents a valid identifier from bypassing the ownership or access policy.",
+              "source_ids": [
+                "owasp-idor"
+              ]
+            },
+            {
+              "claim_id": "kb.access.idor:remediation:1",
+              "text": "Opaque identifiers make guessing harder, but they cannot replace authorization. An identifier can still leak. Derive the current user from trusted session information instead of accepting a caller-supplied user ID as proof of identity. Check each access, even in multi-step flows.",
+              "source_ids": [
+                "owasp-idor"
+              ]
+            }
+          ],
+          "verification": [
+            {
+              "claim_id": "kb.access.idor:verification:0",
+              "text": "Create dedicated lab accounts with different access scopes and objects owned by each. Verify one account cannot read or change the other's objects, while permitted same-account operations still work. Repeat across supported operations and both predictable and opaque identifiers. Check actual data and effects rather than relying on an HTTP status alone.",
+              "source_ids": [
+                "owasp-idor"
+              ]
+            }
+          ]
+        },
+        "citations": [
+          {
+            "id": "mitre-cwe-639",
+            "title": "CWE-639: Authorization Bypass Through User-Controlled Key",
+            "url": "https://cwe.mitre.org/data/definitions/639.html"
+          },
+          {
+            "id": "owasp-idor",
+            "title": "Insecure Direct Object Reference Prevention Cheat Sheet",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html"
+          }
+        ],
+        "model": {
+          "provider": "ollama",
+          "configured": "qwen2.5:7b",
+          "reported": "qwen2.5:7b",
+          "prompt_version": "p5-section-selection-v4"
+        },
+        "recovery": {
+          "applied": false,
+          "added_claim_ids": []
+        },
+        "presentation": {
+          "version": "canonical-markdown-v2",
+          "focus": "remediation",
+          "detail": "standard",
+          "code_requested": false
+        },
+        "answer_markdown": "Insecure direct object reference, or IDOR, is an object\\-level authorization failure\\. A user changes a record identifier and the server allows access to another user's object without checking entitlement\\. The identifier may be in a URL, request body or filename\\. Knowing an identifier is not the same as having permission to use it\\. [1](#cite-mitre-cwe-639)\n\n1. Authorize every object access on the server, using the authenticated user's permitted dataset rather than a lookup across all records\\. Apply the check consistently to reads and changes, including export or administrative operations\\. This prevents a valid identifier from bypassing the ownership or access policy\\. [2](#cite-owasp-idor)\n2. Opaque identifiers make guessing harder, but they cannot replace authorization\\. An identifier can still leak\\. Derive the current user from trusted session information instead of accepting a caller\\-supplied user ID as proof of identity\\. Check each access, even in multi\\-step flows\\. [2](#cite-owasp-idor)\n\nCreate dedicated lab accounts with different access scopes and objects owned by each\\. Verify one account cannot read or change the other's objects, while permitted same\\-account operations still work\\. Repeat across supported operations and both predictable and opaque identifiers\\. Check actual data and effects rather than relying on an HTTP status alone\\. [2](#cite-owasp-idor)"
+      }
+    }
+  ]
+}

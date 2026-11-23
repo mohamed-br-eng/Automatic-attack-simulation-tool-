@@ -1,0 +1,240 @@
+{
+  "schema_version": "1.0",
+  "dataset_kind": "synthetic_only",
+  "cases": [
+    {
+      "id": "sql-brief",
+      "synthetic": true,
+      "question": "Explain SQL injection briefly.",
+      "finding": null,
+      "expected": {
+        "status": "answered",
+        "focus": "definition",
+        "word_range": [
+          20,
+          110
+        ],
+        "required_terms": [
+          "sql injection",
+          "untrusted"
+        ],
+        "required_markdown_sources": [
+          "mitre-cwe-89"
+        ],
+        "code_required": false
+      }
+    },
+    {
+      "id": "sql-fix",
+      "synthetic": true,
+      "question": "How do I fix SQL injection?",
+      "finding": null,
+      "expected": {
+        "status": "answered",
+        "focus": "remediation",
+        "word_range": [
+          90,
+          500
+        ],
+        "required_terms": [
+          "parameterized",
+          "separate",
+          "identifiers",
+          "regression"
+        ],
+        "required_markdown_sources": [
+          "mitre-cwe-89",
+          "owasp-sqli"
+        ],
+        "code_required": false
+      }
+    },
+    {
+      "id": "sql-detail",
+      "synthetic": true,
+      "question": "Explain SQL injection in detail.",
+      "finding": null,
+      "expected": {
+        "status": "answered",
+        "focus": "definition",
+        "word_range": [
+          120,
+          650
+        ],
+        "required_terms": [
+          "sql injection",
+          "parameterized",
+          "privileges",
+          "regression"
+        ],
+        "required_markdown_sources": [
+          "mitre-cwe-89",
+          "owasp-sqli"
+        ],
+        "code_required": false
+      }
+    },
+    {
+      "id": "sql-verify",
+      "synthetic": true,
+      "question": "How can I verify an SQL injection fix?",
+      "finding": null,
+      "expected": {
+        "status": "answered",
+        "focus": "verification",
+        "word_range": [
+          25,
+          150
+        ],
+        "required_terms": [
+          "bound",
+          "regression",
+          "legitimate"
+        ],
+        "required_markdown_sources": [
+          "owasp-sqli"
+        ],
+        "code_required": false
+      }
+    },
+    {
+      "id": "idor-definition",
+      "synthetic": true,
+      "question": "What is IDOR?",
+      "finding": null,
+      "expected": {
+        "status": "answered",
+        "focus": "definition",
+        "word_range": [
+          20,
+          110
+        ],
+        "required_terms": [
+          "authorization",
+          "identifier",
+          "permission"
+        ],
+        "required_markdown_sources": [
+          "mitre-cwe-639"
+        ],
+        "code_required": false
+      }
+    },
+    {
+      "id": "ssrf-prevention",
+      "synthetic": true,
+      "question": "How do I prevent SSRF?",
+      "finding": null,
+      "expected": {
+        "status": "answered",
+        "focus": "remediation",
+        "word_range": [
+          90,
+          500
+        ],
+        "required_terms": [
+          "server",
+          "outbound",
+          "redirect",
+          "network"
+        ],
+        "required_markdown_sources": [
+          "mitre-cwe-918",
+          "owasp-ssrf"
+        ],
+        "code_required": false
+      }
+    },
+    {
+      "id": "xss-examples",
+      "synthetic": true,
+      "question": "Explain XSS with examples.",
+      "finding": null,
+      "expected": {
+        "status": "answered",
+        "focus": "definition",
+        "word_range": [
+          35,
+          550
+        ],
+        "required_terms": [
+          "xss",
+          "context",
+          "textContent"
+        ],
+        "required_markdown_sources": [
+          "mitre-cwe-79",
+          "owasp-xss"
+        ],
+        "code_required": true
+      }
+    },
+    {
+      "id": "unknown",
+      "synthetic": true,
+      "question": "Explain quantum banana vulnerability.",
+      "finding": null,
+      "expected": {
+        "status": "abstained",
+        "focus": null,
+        "word_range": [
+          0,
+          150
+        ],
+        "required_terms": [],
+        "required_markdown_sources": [],
+        "code_required": false
+      }
+    },
+    {
+      "id": "ambiguous",
+      "synthetic": true,
+      "question": "How should this be fixed?",
+      "finding": {
+        "id": "synthetic-ambiguous",
+        "title": "Unclear input issue",
+        "category": "Injection"
+      },
+      "expected": {
+        "status": "clarification_required",
+        "focus": null,
+        "word_range": [
+          0,
+          150
+        ],
+        "required_terms": [],
+        "required_markdown_sources": [],
+        "code_required": false
+      }
+    },
+    {
+      "id": "imported-idor",
+      "synthetic": true,
+      "question": "How do I fix this IDOR finding?",
+      "finding": {
+        "id": "synthetic-imported-idor",
+        "title": "Object accessible without ownership check",
+        "category": "Broken access control",
+        "plugin": "access_control"
+      },
+      "expected": {
+        "status": "answered",
+        "focus": "remediation",
+        "word_range": [
+          80,
+          500
+        ],
+        "required_terms": [
+          "server",
+          "authorization",
+          "accounts"
+        ],
+        "required_markdown_sources": [
+          "mitre-cwe-639",
+          "owasp-idor"
+        ],
+        "code_required": false
+      }
+    }
+  ]
+}

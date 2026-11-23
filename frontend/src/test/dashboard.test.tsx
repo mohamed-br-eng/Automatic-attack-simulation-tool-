@@ -235,16 +235,16 @@ describe('dashboard workflows', () => {
     ).toBeInTheDocument()
     expect(document.querySelector('img')).toBeNull()
   })
-  it('disables assistant input and identifies all AI features as unavailable', async () => {
+  it('enables local assistant input without submitting an empty question', async () => {
     mount('/assistant')
     expect(
       await screen.findByRole('heading', { name: 'AI assistant' }),
     ).toBeInTheDocument()
     expect(
-      screen.getByLabelText('Assistant message (unavailable)'),
-    ).toBeDisabled()
+      screen.getByLabelText('Your question'),
+    ).toBeEnabled()
     expect(
-      screen.getByRole('button', { name: 'Send message (unavailable)' }),
+      screen.getByRole('button', { name: 'Ask assistant' }),
     ).toBeDisabled()
   })
   it('shows loading then backend errors while leaving imports usable', async () => {

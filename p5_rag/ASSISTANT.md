@@ -203,3 +203,9 @@ with `invalid_response`. That historical failure is superseded by the focused ha
 in [HARDENING.md](HARDENING.md); the original artifact is preserved unchanged.
 Its results are not a general model-accuracy estimate. No model download or system configuration change was
 performed by this module.
+
+## Dashboard transport
+
+See [LOCAL_API.md](LOCAL_API.md) for the P5 loopback development HTTP wrapper and
+React integration. The assistant library and model-provider boundary remain
+unchanged; the wrapper validates metadata-only requests and response projections.

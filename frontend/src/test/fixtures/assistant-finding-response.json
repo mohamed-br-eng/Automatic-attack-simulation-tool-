@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "status": "answered",
+  "answer_text": "General guidance; this does not confirm the reported vulnerability.\nExplanation:\nA user-controlled object reference can expose another user's record when authorization is not enforced. [mitre-cwe-639]\nRemediation:\nEnforce server-side authorization for every referenced object. [owasp-idor]\nUse opaque identifiers only as an additional measure, not a replacement for ownership checks. [owasp-idor]\nVerification:\nWith controlled accounts of different scopes, verify cross-account object access is denied. [owasp-idor]\nGeneral guidance only; no vulnerability or remediation outcome is confirmed.\nNo CWE assignment, CVSS/EPSS calculation or scan result is produced.\nEvidence and HTTP data are excluded and have not been assessed; contradictions require human review.\nEvidence is missing.",
+  "referenced_finding_ids": [],
+  "uncertainty": [
+    "General guidance only; no vulnerability or remediation outcome is confirmed.",
+    "No CWE assignment, CVSS/EPSS calculation or scan result is produced.",
+    "Evidence and HTTP data are excluded and have not been assessed; contradictions require human review.",
+    "Evidence is missing."
+  ],
+  "requires_verification": true,
+  "finding_cwe_assignments": [],
+  "abstained": false,
+  "sections": {
+    "description": [
+      {
+        "claim_id": "kb.access.idor:description:0",
+        "text": "A user-controlled object reference can expose another user's record when authorization is not enforced.",
+        "source_ids": [
+          "mitre-cwe-639"
+        ]
+      }
+    ],
+    "remediation": [
+      {
+        "claim_id": "kb.access.idor:remediation:0",
+        "text": "Enforce server-side authorization for every referenced object.",
+        "source_ids": [
+          "owasp-idor"
+        ]
+      },
+      {
+        "claim_id": "kb.access.idor:remediation:1",
+        "text": "Use opaque identifiers only as an additional measure, not a replacement for ownership checks.",
+        "source_ids": [
+          "owasp-idor"
+        ]
+      }
+    ],
+    "verification": [
+      {
+        "claim_id": "kb.access.idor:verification:0",
+        "text": "With controlled accounts of different scopes, verify cross-account object access is denied.",
+        "source_ids": [
+          "owasp-idor"
+        ]
+      }
+    ]
+  },
+  "citations": [
+    {
+      "id": "mitre-cwe-639",
+      "title": "CWE-639: Authorization Bypass Through User-Controlled Key",
+      "url": "https://cwe.mitre.org/data/definitions/639.html"
+    },
+    {
+      "id": "owasp-idor",
+      "title": "Insecure Direct Object Reference Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html"
+    }
+  ],
+  "model": {
+    "provider": "ollama",
+    "configured": "qwen2.5:7b",
+    "reported": "qwen2.5:7b",
+    "prompt_version": "p5-section-selection-v3"
+  },
+  "recovery": {
+    "applied": false,
+    "added_claim_ids": []
+  }
+}

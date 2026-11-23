@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "status": "answered",
+  "answer_text": "General guidance; this does not confirm the reported vulnerability.\nExplanation:\nSQL injection occurs when untrusted input becomes part of a database query's instructions instead of remaining a data value. A query built by concatenating input can therefore perform a different operation from the one intended. The consequences depend on the database account's permissions and may include reading or changing records. [mitre-cwe-89]\nRemediation:\nReplace string-concatenated queries with parameterized queries. Define SQL structure first, then bind every untrusted value through the database driver's parameter API. Binding keeps the value separate from SQL syntax, so special characters remain data. Apply this to queries built from request input, stored data and other services; an ORM alone does not guarantee safe query construction. [owasp-sqli]\nChoose dynamic table names, column names and sort directions from fixed application-owned mappings. Parameter markers generally represent values, not these SQL identifiers. Type and format validation add useful checks but do not make concatenation safe. [owasp-sqli]\nGive the application database account only the operations and objects it needs, avoiding administrative privileges. This limits potential damage but does not replace parameterization. Review dynamic SQL inside stored procedures as well as their callers. [owasp-sqli]\nOWASP illustrates JDBC binding with this fragment. It assumes an existing `connection`, a `query` containing a value placeholder, and a `customerName` value:\n\n```java\nPreparedStatement statement = connection.prepareStatement(query);\nstatement.setString(1, customerName);\nResultSet results = statement.executeQuery();\n``` [owasp-sqli]\nVerification:\nReview application queries and stored procedures for remaining concatenation. Confirm values are bound and identifiers use fixed mappings. In an authorized lab, add regression cases containing SQL-significant characters and verify they remain data while legitimate queries still work; a clean scan alone is not proof. [owasp-sqli]\nGeneral guidance only; no vulnerability or remediation outcome is confirmed.\nNo CWE assignment, CVSS/EPSS calculation or scan result is produced.\nEvidence and HTTP data are excluded and have not been assessed; contradictions require human review.\nEvidence is excluded from this assistant request; review the original report separately.",
+  "referenced_finding_ids": [],
+  "uncertainty": [
+    "General guidance only; no vulnerability or remediation outcome is confirmed.",
+    "No CWE assignment, CVSS/EPSS calculation or scan result is produced.",
+    "Evidence and HTTP data are excluded and have not been assessed; contradictions require human review.",
+    "Evidence is excluded from this assistant request; review the original report separately."
+  ],
+  "requires_verification": true,
+  "finding_cwe_assignments": [],
+  "abstained": false,
+  "sections": {
+    "description": [
+      {
+        "claim_id": "kb.injection.sql:description:0",
+        "text": "SQL injection occurs when untrusted input becomes part of a database query's instructions instead of remaining a data value. A query built by concatenating input can therefore perform a different operation from the one intended. The consequences depend on the database account's permissions and may include reading or changing records.",
+        "source_ids": [
+          "mitre-cwe-89"
+        ]
+      }
+    ],
+    "remediation": [
+      {
+        "claim_id": "kb.injection.sql:remediation:0",
+        "text": "Replace string-concatenated queries with parameterized queries. Define SQL structure first, then bind every untrusted value through the database driver's parameter API. Binding keeps the value separate from SQL syntax, so special characters remain data. Apply this to queries built from request input, stored data and other services; an ORM alone does not guarantee safe query construction.",
+        "source_ids": [
+          "owasp-sqli"
+        ]
+      },
+      {
+        "claim_id": "kb.injection.sql:remediation:1",
+        "text": "Choose dynamic table names, column names and sort directions from fixed application-owned mappings. Parameter markers generally represent values, not these SQL identifiers. Type and format validation add useful checks but do not make concatenation safe.",
+        "source_ids": [
+          "owasp-sqli"
+        ]
+      },
+      {
+        "claim_id": "kb.injection.sql:remediation:2",
+        "text": "Give the application database account only the operations and objects it needs, avoiding administrative privileges. This limits potential damage but does not replace parameterization. Review dynamic SQL inside stored procedures as well as their callers.",
+        "source_ids": [
+          "owasp-sqli"
+        ]
+      },
+      {
+        "claim_id": "kb.injection.sql:remediation:3",
+        "text": "OWASP illustrates JDBC binding with this fragment. It assumes an existing `connection`, a `query` containing a value placeholder, and a `customerName` value:\n\n```java\nPreparedStatement statement = connection.prepareStatement(query);\nstatement.setString(1, customerName);\nResultSet results = statement.executeQuery();\n```",
+        "source_ids": [
+          "owasp-sqli"
+        ]
+      }
+    ],
+    "verification": [
+      {
+        "claim_id": "kb.injection.sql:verification:0",
+        "text": "Review application queries and stored procedures for remaining concatenation. Confirm values are bound and identifiers use fixed mappings. In an authorized lab, add regression cases containing SQL-significant characters and verify they remain data while legitimate queries still work; a clean scan alone is not proof.",
+        "source_ids": [
+          "owasp-sqli"
+        ]
+      }
+    ]
+  },
+  "citations": [
+    {
+      "id": "mitre-cwe-89",
+      "title": "CWE-89: Improper Neutralization of Special Elements used in an SQL Command",
+      "url": "https://cwe.mitre.org/data/definitions/89"
+    },
+    {
+      "id": "owasp-sqli",
+      "title": "SQL Injection Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+    }
+  ],
+  "model": {
+    "provider": "quality-fixture",
+    "configured": "synthetic-only",
+    "reported": "synthetic-only",
+    "prompt_version": "p5-section-selection-v4"
+  },
+  "recovery": {
+    "applied": false,
+    "added_claim_ids": []
+  },
+  "presentation": {
+    "version": "canonical-markdown-v2",
+    "focus": "remediation",
+    "detail": "standard",
+    "code_requested": false
+  },
+  "answer_markdown": "SQL injection occurs when untrusted input becomes part of a database query's instructions instead of remaining a data value\\. A query built by concatenating input can therefore perform a different operation from the one intended\\. The consequences depend on the database account's permissions and may include reading or changing records\\. [1](#cite-mitre-cwe-89)\n\n1. Replace string\\-concatenated queries with parameterized queries\\. Define SQL structure first, then bind every untrusted value through the database driver's parameter API\\. Binding keeps the value separate from SQL syntax, so special characters remain data\\. Apply this to queries built from request input, stored data and other services; an ORM alone does not guarantee safe query construction\\. [2](#cite-owasp-sqli)\n2. Choose dynamic table names, column names and sort directions from fixed application\\-owned mappings\\. Parameter markers generally represent values, not these SQL identifiers\\. Type and format validation add useful checks but do not make concatenation safe\\. [2](#cite-owasp-sqli)\n3. Give the application database account only the operations and objects it needs, avoiding administrative privileges\\. This limits potential damage but does not replace parameterization\\. Review dynamic SQL inside stored procedures as well as their callers\\. [2](#cite-owasp-sqli)\n\nReview application queries and stored procedures for remaining concatenation\\. Confirm values are bound and identifiers use fixed mappings\\. In an authorized lab, add regression cases containing SQL\\-significant characters and verify they remain data while legitimate queries still work; a clean scan alone is not proof\\. [2](#cite-owasp-sqli)"
+}

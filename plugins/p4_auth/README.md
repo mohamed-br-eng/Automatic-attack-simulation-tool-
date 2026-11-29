@@ -1,4 +1,4 @@
-# P4 — Web: Authentication, Access Control & Reporting
+# P4 - Web: Authentication, Access Control & Reporting
 
 > Mohamed's part of the "Automatic Attacks Simulation Tool" (ISEP).
 > Working branch: `mohammed`.

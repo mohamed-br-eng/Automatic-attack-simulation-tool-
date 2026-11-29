@@ -16,6 +16,8 @@ import sys
 import time
 from pathlib import Path
 
+import httpx
+
 from core import Context, Finding, Target, get_registry
 from reporting import ReportBuilder
 from scoring import score as cvss_score, CvssError
@@ -35,6 +37,36 @@ def _enrich_cvss(findings: list[Finding]) -> list[Finding]:
             except CvssError:
                 pass
     return findings
+
+
+def _try_get_token(findings: list[Finding], login_url: str,
+                    user_field: str, pass_field: str) -> str | None:
+    """If brute force found valid credentials, login and get a JWT token."""
+    for f in findings:
+        if f.plugin != "bruteforce" or f.severity.value == "INFO":
+            continue
+        parts = f.title.split(": ", 1)
+        if len(parts) < 2:
+            continue
+        creds = parts[1]
+        if ":" not in creds:
+            continue
+        user, password = creds.split(":", 1)
+        try:
+            r = httpx.post(login_url,
+                           json={user_field: user, pass_field: password},
+                           timeout=10)
+            if r.status_code == 200:
+                data = r.json()
+                token = (data.get("authentication", {}).get("token")
+                         or data.get("token")
+                         or data.get("access_token"))
+                if token:
+                    print(f"  [auth] got JWT token from {user}")
+                    return token
+        except Exception:
+            pass
+    return None
 
 
 async def _run(target: Target, ctx: Context) -> list[Finding]:
@@ -58,6 +90,16 @@ async def _run(target: Target, ctx: Context) -> list[Finding]:
             elapsed = time.perf_counter() - t0
             print(f"ERROR ({elapsed:.1f}s): {exc}", file=sys.stderr)
 
+        if plugin.name == "bruteforce" and ctx.extra.get("login_url"):
+            token = _try_get_token(
+                findings,
+                ctx.extra["login_url"],
+                ctx.extra.get("user_field", "email"),
+                ctx.extra.get("pass_field", "password"),
+            )
+            if token:
+                ctx.extra["auth_token"] = token
+
     return _enrich_cvss(all_findings)
 
 
@@ -80,6 +122,12 @@ def main() -> None:
                         help="SSRF query parameter name (default: url)")
     parser.add_argument("--auth-url",
                         help="HTTP Basic/Digest protected URL")
+    parser.add_argument("--api-login", action="store_true",
+                        help="Force JSON API login mode (auto-detected otherwise)")
+    parser.add_argument("--user-field", default="email",
+                        help="JSON field name for username (default: email)")
+    parser.add_argument("--pass-field", default="password",
+                        help="JSON field name for password (default: password)")
     parser.add_argument("--rate-limit", type=float, default=10.0)
     parser.add_argument("--timeout", type=float, default=10.0)
     parser.add_argument("--concurrency", type=int, default=10)
@@ -104,6 +152,10 @@ def main() -> None:
         extra["ssrf_param"] = args.ssrf_param
     if args.auth_url:
         extra["auth_url"] = args.auth_url
+    if args.api_login:
+        extra["api_login"] = True
+    extra["user_field"] = args.user_field
+    extra["pass_field"] = args.pass_field
 
     ctx = Context(
         authorized=True,

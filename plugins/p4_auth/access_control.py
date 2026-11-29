@@ -46,8 +46,12 @@ class AccessControlPlugin(AttackPlugin):
 
     async def run(self, target: Target, ctx: Context) -> list[Finding]:
         findings: list[Finding] = []
+        headers = {}
+        if ctx.extra.get("auth_token"):
+            headers["Authorization"] = f"Bearer {ctx.extra['auth_token']}"
         async with httpx.AsyncClient(timeout=ctx.timeout,
-                                     follow_redirects=False) as client:
+                                     follow_redirects=False,
+                                     headers=headers) as client:
             if ctx.extra.get("idor_url"):
                 findings += await self._test_idor(client, ctx)
             if ctx.extra.get("methods_url"):

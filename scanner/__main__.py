@@ -1,12 +1,16 @@
 """
 CLI entry point for the Automatic Attacks Simulation Tool.
 
-Usage:
-    python -m scanner --target 127.0.0.1 --port 8080 --i-have-authorization
+Usage (auto-discovery mode):
+    python -m scanner --target 127.0.0.1 --port 3000 --i-have-authorization
 
-The scanner auto-discovers all registered plugins, runs them against the
-target, enriches findings with CVSS 4.0 scores, and generates JSON + HTML
-reports.
+Usage (manual mode - specify URLs):
+    python -m scanner --target 127.0.0.1 --port 3000 --i-have-authorization \
+        --login-url http://localhost:3000/rest/user/login \
+        --idor-url "http://localhost:3000/api/Users/{id}"
+
+When no --login-url or --idor-url is given, the scanner crawls the target
+to discover login pages, API endpoints, and URLs with IDs automatically.
 """
 from __future__ import annotations
 
@@ -21,6 +25,7 @@ import httpx
 from core import Context, Finding, Target, get_registry
 from reporting import ReportBuilder
 from scoring import score as cvss_score, CvssError
+from scanner.discovery import discover
 
 # Force plugin registration by importing the packages.
 import plugins.p4_auth  # noqa: F401
@@ -128,6 +133,10 @@ def main() -> None:
                         help="JSON field name for username (default: email)")
     parser.add_argument("--pass-field", default="password",
                         help="JSON field name for password (default: password)")
+    parser.add_argument("--no-discovery", action="store_true",
+                        help="Skip auto-discovery (use only manually provided URLs)")
+    parser.add_argument("--max-pages", type=int, default=50,
+                        help="Max pages to crawl during discovery (default: 50)")
     parser.add_argument("--rate-limit", type=float, default=10.0)
     parser.add_argument("--timeout", type=float, default=10.0)
     parser.add_argument("--concurrency", type=int, default=10)
@@ -157,6 +166,48 @@ def main() -> None:
     extra["user_field"] = args.user_field
     extra["pass_field"] = args.pass_field
 
+    print(f"\n=== Automatic Attacks Simulation Tool ===")
+    print(f"Target : {target.base_url}")
+
+    # Auto-discovery when no specific URLs are provided
+    needs_discovery = (
+        not args.no_discovery
+        and not args.login_url
+        and not args.idor_url
+        and not args.methods_url
+        and not args.auth_url
+    )
+    if needs_discovery:
+        print(f"\n  [discovery] crawling {target.base_url} (max {args.max_pages} pages) ...",
+              end=" ", flush=True)
+        t0 = time.perf_counter()
+        disco = asyncio.run(discover(target.base_url, timeout=args.timeout,
+                                     max_pages=args.max_pages))
+        elapsed = time.perf_counter() - t0
+        print(f"done in {elapsed:.1f}s ({len(disco.all_urls)} pages)")
+
+        if disco.api_login_urls:
+            extra["login_url"] = disco.api_login_urls[0]
+            extra["api_login"] = True
+            print(f"  [discovery] API login found: {extra['login_url']}")
+        elif disco.login_urls:
+            extra["login_url"] = disco.login_urls[0]
+            print(f"  [discovery] login form found: {extra['login_url']}")
+
+        if disco.idor_urls:
+            extra["idor_url"] = disco.idor_urls[0]
+            print(f"  [discovery] IDOR candidate: {extra['idor_url']}")
+
+        if disco.auth_401_urls:
+            extra["auth_url"] = disco.auth_401_urls[0]
+            print(f"  [discovery] HTTP auth (401): {extra['auth_url']}")
+
+        if disco.all_urls:
+            extra["methods_url"] = disco.all_urls[0]
+
+        if not disco.login_urls and not disco.api_login_urls and not disco.auth_401_urls:
+            print("  [discovery] no login pages or protected endpoints found")
+
     ctx = Context(
         authorized=True,
         rate_limit=args.rate_limit,
@@ -165,9 +216,7 @@ def main() -> None:
         extra=extra,
     )
 
-    print(f"\n=== Automatic Attacks Simulation Tool ===")
-    print(f"Target : {target.base_url}")
-    print(f"Plugins: {len(get_registry())}\n")
+    print(f"  Plugins: {len(get_registry())}\n")
 
     findings = asyncio.run(_run(target, ctx))
 

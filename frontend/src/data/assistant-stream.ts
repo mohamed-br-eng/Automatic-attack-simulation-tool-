@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import {
   AssistantApiError,
+  assistantEndpoint,
   assistantRequestSchema,
   assistantResponseSchema,
   claim,
@@ -325,7 +326,7 @@ export async function readAssistantStream(
 
 export function createAssistantStreamApi(
   endpoint = import.meta.env.VITE_ASSISTANT_STREAM_URL ||
-    `${import.meta.env.VITE_ASSISTANT_API_URL || 'http://127.0.0.1:8765/p5/assistant'}/stream`,
+    `${assistantEndpoint()}/stream`,
   fetcher: typeof fetch = fetch,
   timeoutMs = Number(import.meta.env.VITE_ASSISTANT_TIMEOUT_MS || 55000),
 ): AssistantStreamApi {

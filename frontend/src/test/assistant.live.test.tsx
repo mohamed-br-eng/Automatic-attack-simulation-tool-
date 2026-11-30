@@ -115,7 +115,7 @@ it.skipIf(!process.env.P5_LIVE_API)(
       await writeFile(
         resolve(
           process.cwd(),
-          '../p5_rag/evaluation/quality-chat-e2e-2026-11-22.json',
+          process.env.P5_LIVE_ARTIFACT_PATH || '../p5_rag/evaluation/quality-chat-e2e-2026-11-22.json',
         ),
         JSON.stringify(
           {

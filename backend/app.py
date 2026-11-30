@@ -10,6 +10,7 @@ from fastapi.responses import JSONResponse
 
 from backend.models import CreateScanRequest, ScanSnapshotOut
 from backend.store import ScanStore
+from backend.assistant import AssistantGateway, assistant_router
 
 # Match the existing scanner entry point: import only implemented, approved
 # plugin packages. Registration does not execute scans.
@@ -36,17 +37,20 @@ def _frontend_origins() -> list[str]:
     return list(dict.fromkeys(origins))
 
 
-def create_app(store: ScanStore | None = None) -> FastAPI:
+def create_app(store: ScanStore | None = None, *, assistant_service=None) -> FastAPI:
     app = FastAPI(
         title="Automatic Attacks Simulation Tool — Backend API",
         version=CONTRACT_VERSION,
     )
 
     app.state.store = store if store is not None else ScanStore()
+    app.state.frontend_origins = _frontend_origins()
+    app.state.assistant = AssistantGateway(assistant_service)
+    app.include_router(assistant_router(app.state.assistant))
 
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=_frontend_origins(),
+        allow_origins=app.state.frontend_origins,
         allow_credentials=True,
         allow_methods=["*"],
         allow_headers=["*"],
@@ -115,7 +119,7 @@ def create_app(store: ScanStore | None = None) -> FastAPI:
         return {
             "contract_version": CONTRACT_VERSION,
             "realtime_ws": True,
-            "ai_remediation": False,
+            "ai_remediation": app.state.assistant.configured,
             "ai_prioritization": False,
             "topology_available": False,
         }

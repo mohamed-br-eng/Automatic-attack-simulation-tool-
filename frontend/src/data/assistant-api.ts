@@ -178,9 +178,16 @@ export function findingMetadata(finding: Finding) {
   })
 }
 
+export function assistantEndpoint() {
+  if (import.meta.env.VITE_ASSISTANT_API_URL)
+    return import.meta.env.VITE_ASSISTANT_API_URL
+  return import.meta.env.VITE_DATA_SOURCE === 'api'
+    ? `${(import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '')}/p5/assistant`
+    : 'http://127.0.0.1:8765/p5/assistant'
+}
+
 export function createAssistantApi(
-  endpoint = import.meta.env.VITE_ASSISTANT_API_URL ||
-    'http://127.0.0.1:8765/p5/assistant',
+  endpoint = assistantEndpoint(),
   fetcher: typeof fetch = fetch,
   timeoutMs = Number(import.meta.env.VITE_ASSISTANT_TIMEOUT_MS || 55000),
 ): AssistantApi {

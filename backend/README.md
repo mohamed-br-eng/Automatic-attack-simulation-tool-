@@ -56,5 +56,43 @@ CORS is not authentication. Keep it bound to loopback. The existing orchestrator
 uses the context timeout as the whole-plugin timeout; long plugin runs can time
 out even when individual requests are healthy. Such failures are now visible.
 WebSocket backpressure/disconnect handling and production deployment hardening
-need separate review. RAG and the Ollama assistant remain on the local `rag`
-branch and are not part of this backend fix branch yet.
+need separate review. Mohamed's scanner/CLI workflow is left unchanged.
+
+## P5 assistant through P1
+
+The integration candidate exposes the existing read-only assistant at
+`POST /p5/assistant` and `POST /p5/assistant/stream`. The standalone P5 development
+API remains available. Both use the same retrieval, redaction, citation checks,
+response schemas, deterministic Markdown and approved-content SSE encoder.
+
+```powershell
+$env:P5_OLLAMA_MODEL = 'qwen2.5:7b' # choose an installed local model
+$env:AAST_FRONTEND_ORIGINS = 'http://127.0.0.1:5174'
+.\.venv\Scripts\python.exe -m uvicorn backend.app:app --host 127.0.0.1 --port 8000 --no-access-log
+```
+
+Ollama must already be running locally. `P5_OLLAMA_URL` optionally selects another
+loopback HTTP address; the existing provider rejects external and cloud targets.
+No configured model produces an explicit HTTP 503 unavailable state. The
+`ai_remediation` capability means configured, not a health guarantee; model
+connection and validation failures remain explicit on each request.
+
+In the frontend, copy `.env.example` to `.env.local`, then restart Vite. API mode
+uses P1 for scans and assistant by default. Explicit assistant URL overrides still
+support the standalone P5 API. Backend findings and imported P4 findings can be
+selected; demo findings remain excluded. Only ID/title/category/plugin metadata
+is sent. Evidence, HTTP data, recommendation, scores and target are never sent.
+Finding labels remain untrusted and guidance never confirms a vulnerability.
+
+Transport limits: 16 KB body, 5-second body read, 45-second provider deadline,
+50-second response deadline, two inference jobs, bounded response/stream bytes.
+Stop/disconnect cancels result delivery. Blocking model calls may continue until
+their provider deadline; their capacity slot stays occupied until they finish.
+Only completely validated canonical content is streamed, never raw model tokens.
+Request bodies, prompts and raw evidence are not logged by this adapter. Use the
+loopback-only startup command above; this is not an authenticated production API.
+
+The opt-in React/Ollama test accepts `P5_LIVE_API=http://127.0.0.1:8000/p5/assistant`
+and `P5_LIVE_ARTIFACT_PATH` to save the result outside historical evaluation files.
+Run it from `frontend/` with `npm exec -- vitest run src/test/assistant.live.test.tsx`.
+The ordinary suite uses mocked providers and does not require Ollama.

@@ -8,6 +8,7 @@ import { ScanProvider } from '@/data/store'
 import { fromP4 } from '@/data/adapters'
 import {
   createAssistantApi,
+  assistantEndpoint,
   assistantRequestSchema,
   assistantResponseSchema,
   findingMetadata,
@@ -208,6 +209,38 @@ describe('assistant API boundary', () => {
 })
 
 describe('assistant dashboard workflows with mocked HTTP API', () => {
+  it('uses the P1 backend URL in API mode and preserves explicit overrides', () => {
+    try {
+      vi.stubEnv('VITE_DATA_SOURCE', 'api')
+      vi.stubEnv('VITE_API_BASE_URL', 'http://127.0.0.1:8000/')
+      vi.stubEnv('VITE_ASSISTANT_API_URL', '')
+      expect(assistantEndpoint()).toBe('http://127.0.0.1:8000/p5/assistant')
+      vi.stubEnv('VITE_ASSISTANT_API_URL', '/custom/assistant')
+      expect(assistantEndpoint()).toBe('/custom/assistant')
+    } finally { vi.unstubAllEnvs() }
+  })
+
+  it('submits only safe metadata for backend findings', async () => {
+    const scan = { ...fromP4(report), source: 'api' as const }
+    const choice = scan.report.findings[0]
+    const response = assistantResponseSchema.parse(structuredClone(findingReply))
+    response.referenced_finding_ids = [choice.id]
+    const fetcher = vi.fn<typeof fetch>().mockResolvedValue(
+      streamReply(response),
+    )
+    vi.stubGlobal('fetch', fetcher)
+    mount('/assistant', [scan])
+    await screen.findAllByRole('option', { name: /Backend ·/ })
+    await userEvent.selectOptions(screen.getByLabelText('Question context'), JSON.stringify([scan.id, choice.id]))
+    await ask('How do I fix SQL injection?')
+    await waitFor(() => expect(fetcher).toHaveBeenCalled())
+    const sent = JSON.parse(String(fetcher.mock.calls[0][1]?.body))
+    expect(sent.finding).toEqual(findingMetadata(choice))
+    expect(sent.finding).not.toHaveProperty('evidence')
+    expect(sent.finding).not.toHaveProperty('request')
+    expect(sent.finding).not.toHaveProperty('cvss_score')
+  })
+
   it('renders explanation, remediation, verification, citations and uncertainty', async () => {
     vi.stubGlobal(
       'fetch',

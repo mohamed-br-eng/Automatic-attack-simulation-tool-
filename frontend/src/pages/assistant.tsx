@@ -235,12 +235,13 @@ export default function Assistant({
     textarea = useRef<HTMLTextAreaElement>(null),
     nearBottom = useRef(true)
   const choices = scans
-    .filter((s) => s.source === 'p4')
+    .filter((s) => s.source === 'p4' || s.source === 'api')
     .flatMap((s) =>
       s.report.findings.map((finding) => ({
         key: JSON.stringify([s.id, finding.id]),
         finding,
-        label: `${s.report.meta.scan_id} · ${finding.category} · ${finding.id}`,
+        kind: s.source === 'api' ? 'Backend finding' : 'Imported finding',
+        label: `${s.source === 'api' ? 'Backend · ' : ''}${s.report.meta.scan_id} · ${finding.category} · ${finding.id}`,
       })),
     )
   const selected = choices.find((c) => c.key === selection),
@@ -319,7 +320,7 @@ export default function Assistant({
             }
           : { context: 'general', question },
         selected
-          ? `Imported finding · ${selected.label}`
+          ? `${selected.kind} · ${selected.label}`
           : 'General vulnerability question',
       )
     } catch {
@@ -427,7 +428,7 @@ export default function Assistant({
             <div className="chat-turn" key={turn.id}>
               <article className="chat-user" aria-label="Your message">
                 {turn.request.context === 'finding' && (
-                  <small>Imported finding · {turn.request.finding.id}</small>
+                  <small>{turn.label}</small>
                 )}
                 <p>{turn.request.question}</p>
               </article>

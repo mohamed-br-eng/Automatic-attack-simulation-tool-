@@ -11,6 +11,8 @@ import uvicorn
 from backend.app import create_app
 from backend.store import ScanStore
 from core.finding import Finding, Severity
+from p5_rag import AssistantService
+from tests.test_p1_assistant import Provider
 
 
 def test_frontend_adapter_reads_real_backend_over_http(monkeypatch):
@@ -33,7 +35,8 @@ def test_frontend_adapter_reads_real_backend_over_http(monkeypatch):
         listener.bind(("127.0.0.1", 0))
         listener.listen(16)
         base = f"http://127.0.0.1:{listener.getsockname()[1]}"
-        server = uvicorn.Server(uvicorn.Config(create_app(store), log_level="error"))
+        server = uvicorn.Server(uvicorn.Config(
+            create_app(store, assistant_service=AssistantService(Provider())), log_level="error"))
         thread = threading.Thread(target=server.run, kwargs={"sockets": [listener]}, daemon=True)
         thread.start()
         try:
@@ -61,6 +64,17 @@ try {
   assert.equal(failed.status, 'failed');
   assert.equal(typeof failed.error, 'string');
   assert.equal(await api.getTopology(), null);
+  const { createAssistantApi, findingMetadata } = await vite.ssrLoadModule('/src/data/assistant-api.ts');
+  const { createAssistantStreamApi } = await vite.ssrLoadModule('/src/data/assistant-stream.ts');
+  const question = { context: 'finding', question: 'Explain SQL injection.',
+    finding: findingMetadata(complete.report.findings[0]) };
+  const before = JSON.stringify(complete.report);
+  const answer = await createAssistantApi(base + '/p5/assistant').ask(question);
+  assert.equal(answer.status, 'answered');
+  const streamed = await createAssistantStreamApi(base + '/p5/assistant/stream').stream(question, { onUpdate() {} });
+  assert.equal(streamed.answer_markdown, answer.answer_markdown);
+  assert.deepEqual(streamed.referenced_finding_ids, [question.finding.id]);
+  assert.equal(JSON.stringify(complete.report), before);
   const preflight = await fetch(base + '/scans', { method: 'OPTIONS', headers: {
     Origin: origin, 'Access-Control-Request-Method': 'GET'
   }});

@@ -66,7 +66,9 @@ async def test_orchestrator_enforces_ethics_gate_and_isolates_errors():
 
 
 @pytest.mark.asyncio
-async def test_api_endpoints_and_contract_headers():
+async def test_api_endpoints_and_contract_headers(monkeypatch):
+    # API lifecycle testing must not run the real registered attack plugins.
+    monkeypatch.setattr("backend.store.get_registry", lambda: {"sample": _SamplePlugin})
     store = ScanStore()
     store.register_completed_scan(
         findings=[

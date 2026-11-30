@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import asyncio
+import os
 import uuid
+from urllib.parse import urlsplit
 from fastapi import FastAPI, HTTPException, Request, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
@@ -9,8 +11,29 @@ from fastapi.responses import JSONResponse
 from backend.models import CreateScanRequest, ScanSnapshotOut
 from backend.store import ScanStore
 
+# Match the existing scanner entry point: import only implemented, approved
+# plugin packages. Registration does not execute scans.
+import plugins.p4_auth  # noqa: F401
+
 
 CONTRACT_VERSION = "1.0"
+
+
+def _frontend_origins() -> list[str]:
+    configured = os.environ.get("AAST_FRONTEND_ORIGINS")
+    if configured is None:
+        return [f"http://{host}:{port}" for host in ("localhost", "127.0.0.1")
+                for port in (5173, 3000)]
+    origins = [value.strip() for value in configured.split(",") if value.strip()]
+    for origin in origins:
+        parsed = urlsplit(origin)
+        if (parsed.scheme not in ("http", "https")
+                or parsed.hostname not in ("localhost", "127.0.0.1", "::1")
+                or parsed.username or parsed.password or parsed.path
+                or parsed.query or parsed.fragment):
+            raise ValueError("AAST_FRONTEND_ORIGINS must contain exact local HTTP(S) origins")
+        _ = parsed.port  # Reject malformed ports at startup.
+    return list(dict.fromkeys(origins))
 
 
 def create_app(store: ScanStore | None = None) -> FastAPI:
@@ -23,12 +46,7 @@ def create_app(store: ScanStore | None = None) -> FastAPI:
 
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=[
-            "http://localhost:5173",
-            "http://127.0.0.1:5173",
-            "http://localhost:3000",
-            "http://127.0.0.1:3000",
-        ],
+        allow_origins=_frontend_origins(),
         allow_credentials=True,
         allow_methods=["*"],
         allow_headers=["*"],

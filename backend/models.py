@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from typing import Any, Literal
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_serializer
 
 
 SeverityLiteral = Literal["CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO"]
@@ -64,6 +64,14 @@ class ScanSnapshotOut(BaseModel):
     report: ReportOut
     event_sequence: int = Field(default=0, ge=0)
     error: str | None = None
+
+    @model_serializer(mode="wrap")
+    def serialize_snapshot(self, handler):
+        data = handler(self)
+        # P5 accepts an absent error or a string; other nullable fields stay null.
+        if self.error is None:
+            data.pop("error", None)
+        return data
 
 
 class CreateScanRequest(BaseModel):

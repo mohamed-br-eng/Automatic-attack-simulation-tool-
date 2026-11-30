@@ -11,7 +11,7 @@ from core.finding import Finding
 from core.orchestrator import PluginExecutionResult, run_plugins
 from core.plugin import get_registry
 from reporting import ReportBuilder, ReportMeta
-from backend.models import CreateScanRequest, ScanSnapshotOut
+from backend.models import CreateScanRequest, ReportOut, ScanSnapshotOut
 
 
 def _utcnow_iso() -> str:
@@ -23,7 +23,7 @@ def _build_report_payload(
     target_label: str,
     scan_id: str,
     generated_at: str | None = None,
-) -> dict[str, Any]:
+) -> ReportOut:
     meta = ReportMeta(
         target=target_label,
         scan_id=scan_id,
@@ -34,7 +34,7 @@ def _build_report_payload(
     for item in data.get("findings", []):
         if isinstance(item.get("timestamp"), datetime):
             item["timestamp"] = item["timestamp"].isoformat()
-    return data
+    return ReportOut.model_validate(data)
 
 
 @dataclass
@@ -201,6 +201,8 @@ class ScanStore:
                 collected.append(f)
 
         try:
+            if not registry:
+                raise RuntimeError("No attack plugins registered")
             orch = await run_plugins(
                 target=target,
                 ctx=ctx,
@@ -212,7 +214,15 @@ class ScanStore:
             snap.report = _build_report_payload(findings, snap.target, snap.id, generated_at=end_ts)
             snap.progress = 100.0
             snap.finishedAt = end_ts
-            snap.status = "completed"
+            failures = [result for result in orch.plugin_results if result.error]
+            if failures:
+                snap.status = "failed"
+                snap.error = (
+                    f"{len(failures)} of {len(orch.plugin_results)} plugins failed; "
+                    "scan coverage is incomplete. Available findings are retained."
+                )
+            else:
+                snap.status = "completed"
             await record.emit(
                 "report.ready",
                 {"scan_id": snap.id, "total_findings": len(findings)},
@@ -223,6 +233,7 @@ class ScanStore:
                     "status": snap.status,
                     "progress": snap.progress,
                     "finishedAt": snap.finishedAt,
+                    **({"error": snap.error} if snap.error else {}),
                 },
             )
         except Exception as exc:

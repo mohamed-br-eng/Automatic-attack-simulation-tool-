@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "status": "answered",
+  "answer_text": "General guidance; this does not confirm the reported vulnerability.\nExplanation:\nUntrusted values may change SQL query structure when code and data are not kept separate. [mitre-cwe-89]\nRemediation:\nBind data values through parameterized query APIs. [owasp-sqli]\nChoose dynamic identifiers from fixed application-owned options. [owasp-sqli]\nVerification:\nReview query construction and use safe lab regression inputs to confirm values cannot alter query structure. [owasp-sqli]\nGeneral guidance only; no vulnerability or remediation outcome is confirmed.\nNo CWE assignment, CVSS/EPSS calculation or scan result is produced.\nEvidence and HTTP data are excluded and have not been assessed; contradictions require human review.\nEvidence is missing.",
+  "referenced_finding_ids": [],
+  "uncertainty": [
+    "General guidance only; no vulnerability or remediation outcome is confirmed.",
+    "No CWE assignment, CVSS/EPSS calculation or scan result is produced.",
+    "Evidence and HTTP data are excluded and have not been assessed; contradictions require human review.",
+    "Evidence is missing."
+  ],
+  "requires_verification": true,
+  "finding_cwe_assignments": [],
+  "abstained": false,
+  "sections": {
+    "description": [
+      {
+        "claim_id": "kb.injection.sql:description:0",
+        "text": "Untrusted values may change SQL query structure when code and data are not kept separate.",
+        "source_ids": [
+          "mitre-cwe-89"
+        ]
+      }
+    ],
+    "remediation": [
+      {
+        "claim_id": "kb.injection.sql:remediation:0",
+        "text": "Bind data values through parameterized query APIs.",
+        "source_ids": [
+          "owasp-sqli"
+        ]
+      },
+      {
+        "claim_id": "kb.injection.sql:remediation:1",
+        "text": "Choose dynamic identifiers from fixed application-owned options.",
+        "source_ids": [
+          "owasp-sqli"
+        ]
+      }
+    ],
+    "verification": [
+      {
+        "claim_id": "kb.injection.sql:verification:0",
+        "text": "Review query construction and use safe lab regression inputs to confirm values cannot alter query structure.",
+        "source_ids": [
+          "owasp-sqli"
+        ]
+      }
+    ]
+  },
+  "citations": [
+    {
+      "id": "mitre-cwe-89",
+      "title": "CWE-89: Improper Neutralization of Special Elements used in an SQL Command",
+      "url": "https://cwe.mitre.org/data/definitions/89"
+    },
+    {
+      "id": "owasp-sqli",
+      "title": "SQL Injection Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+    }
+  ],
+  "model": {
+    "provider": "ollama",
+    "configured": "qwen2.5:7b",
+    "reported": "qwen2.5:7b",
+    "prompt_version": "p5-section-selection-v3"
+  },
+  "recovery": {
+    "applied": false,
+    "added_claim_ids": []
+  }
+}

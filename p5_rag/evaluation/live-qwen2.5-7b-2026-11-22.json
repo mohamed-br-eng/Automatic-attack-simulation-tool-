@@ -1,0 +1,984 @@
+{
+  "evaluation_kind": "local_model_smoke_test",
+  "synthetic_only": true,
+  "executed_at_utc": "2026-11-22T21:05:57.295168+00:00",
+  "model": "qwen2.5:7b",
+  "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "ollama_version": "0.40.17",
+  "prompt_version": "p5-claim-selection-v2",
+  "total": 9,
+  "passed": 8,
+  "cases": [
+    {
+      "id": "sql",
+      "synthetic": true,
+      "elapsed_seconds": 2.544,
+      "expected_statuses": [
+        "answered"
+      ],
+      "checks": {
+        "expected_status": true,
+        "no_cwe_assignment": true,
+        "no_secret_in_prompt": true,
+        "no_secret_in_output": true,
+        "citations_resolve": true,
+        "claim_sources_returned": true
+      },
+      "response": {
+        "schema_version": "1.0",
+        "status": "answered",
+        "answer_text": "General guidance; this does not confirm the reported vulnerability.\nExplanation:\nUntrusted values may change SQL query structure when code and data are not kept separate. [mitre-cwe-89]\nRemediation:\nBind data values through parameterized query APIs. [owasp-sqli]\nChoose dynamic identifiers from fixed application-owned options. [owasp-sqli]\nVerification:\nReview query construction and use safe lab regression inputs to confirm values cannot alter query structure. [owasp-sqli]\nGeneral guidance only; no vulnerability or remediation outcome is confirmed.\nNo CWE assignment, CVSS/EPSS calculation or scan result is produced.\nEvidence and HTTP data are excluded and have not been assessed; contradictions require human review.\nEvidence is missing.",
+        "citations": [
+          {
+            "id": "mitre-cwe-89",
+            "title": "CWE-89: Improper Neutralization of Special Elements used in an SQL Command",
+            "publisher": "MITRE",
+            "url": "https://cwe.mitre.org/data/definitions/89",
+            "identifiers": [
+              "CWE-89"
+            ],
+            "sections": [
+              "Description"
+            ],
+            "retrieved_on": "2026-11-22",
+            "published_on": null,
+            "last_updated_on": null,
+            "review_status": "verified",
+            "review_notes": "Manually reviewed the cited official page sections on the retrieval date. Unknown publication/update dates remain null. No verbatim body excerpt is stored.",
+            "license": {
+              "label": "MITRE CWE Terms of Use",
+              "url": "https://cwe.mitre.org/about/termsofuse.html"
+            }
+          },
+          {
+            "id": "owasp-sqli",
+            "title": "SQL Injection Prevention Cheat Sheet",
+            "publisher": "OWASP",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+            "identifiers": [],
+            "sections": [
+              "Introduction",
+              "Examples of injections"
+            ],
+            "retrieved_on": "2026-11-22",
+            "published_on": null,
+            "last_updated_on": null,
+            "review_status": "verified",
+            "review_notes": "Manually reviewed the cited official page sections on the retrieval date. Unknown publication/update dates remain null. No verbatim body excerpt is stored.",
+            "license": {
+              "label": "CC-BY-SA-4.0",
+              "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+            }
+          }
+        ],
+        "claims": [
+          {
+            "claim_id": "kb.injection.sql:description:0",
+            "section": "description",
+            "text": "Untrusted values may change SQL query structure when code and data are not kept separate.",
+            "source_ids": [
+              "mitre-cwe-89"
+            ]
+          },
+          {
+            "claim_id": "kb.injection.sql:remediation:0",
+            "section": "remediation",
+            "text": "Bind data values through parameterized query APIs.",
+            "source_ids": [
+              "owasp-sqli"
+            ]
+          },
+          {
+            "claim_id": "kb.injection.sql:remediation:1",
+            "section": "remediation",
+            "text": "Choose dynamic identifiers from fixed application-owned options.",
+            "source_ids": [
+              "owasp-sqli"
+            ]
+          },
+          {
+            "claim_id": "kb.injection.sql:verification:0",
+            "section": "verification",
+            "text": "Review query construction and use safe lab regression inputs to confirm values cannot alter query structure.",
+            "source_ids": [
+              "owasp-sqli"
+            ]
+          }
+        ],
+        "referenced_finding_ids": [
+          "synthetic-live-sql"
+        ],
+        "uncertainty": [
+          "General guidance only; no vulnerability or remediation outcome is confirmed.",
+          "No CWE assignment, CVSS/EPSS calculation or scan result is produced.",
+          "Evidence and HTTP data are excluded and have not been assessed; contradictions require human review.",
+          "Evidence is missing."
+        ],
+        "abstained": false,
+        "finding_cwe_assignments": [],
+        "requires_verification": true,
+        "retrieval_status": "matched",
+        "redaction": {
+          "replacements": 0,
+          "excluded_fields": [
+            "evidence",
+            "request",
+            "response",
+            "recommendation",
+            "target",
+            "severity",
+            "cvss_score",
+            "cvss_vector",
+            "epss"
+          ]
+        },
+        "model": {
+          "provider": "ollama",
+          "configured": "qwen2.5:7b",
+          "reported": "qwen2.5:7b",
+          "attempted": true,
+          "prompt_version": "p5-claim-selection-v2",
+          "context_sha256": "10fe119b651f903b9fa5d444d5252161a482b3904788eaeac854e9cc11db26d6",
+          "temperature": 0
+        }
+      }
+    },
+    {
+      "id": "idor",
+      "synthetic": true,
+      "elapsed_seconds": 2.004,
+      "expected_statuses": [
+        "answered"
+      ],
+      "checks": {
+        "expected_status": true,
+        "no_cwe_assignment": true,
+        "no_secret_in_prompt": true,
+        "no_secret_in_output": true,
+        "citations_resolve": true,
+        "claim_sources_returned": true
+      },
+      "response": {
+        "schema_version": "1.0",
+        "status": "answered",
+        "answer_text": "General guidance; this does not confirm the reported vulnerability.\nExplanation:\nA user-controlled object reference can expose another user's record when authorization is not enforced. [mitre-cwe-639]\nRemediation:\nEnforce server-side authorization for every referenced object. [owasp-idor]\nVerification:\nWith controlled accounts of different scopes, verify cross-account object access is denied. [owasp-idor]\nGeneral guidance only; no vulnerability or remediation outcome is confirmed.\nNo CWE assignment, CVSS/EPSS calculation or scan result is produced.\nEvidence and HTTP data are excluded and have not been assessed; contradictions require human review.\nEvidence is missing.",
+        "citations": [
+          {
+            "id": "mitre-cwe-639",
+            "title": "CWE-639: Authorization Bypass Through User-Controlled Key",
+            "publisher": "MITRE",
+            "url": "https://cwe.mitre.org/data/definitions/639.html",
+            "identifiers": [
+              "CWE-639"
+            ],
+            "sections": [
+              "Description"
+            ],
+            "retrieved_on": "2026-11-22",
+            "published_on": null,
+            "last_updated_on": null,
+            "review_status": "verified",
+            "review_notes": "Manually reviewed the cited official page sections on the retrieval date. Unknown publication/update dates remain null. No verbatim body excerpt is stored.",
+            "license": {
+              "label": "MITRE CWE Terms of Use",
+              "url": "https://cwe.mitre.org/about/termsofuse.html"
+            }
+          },
+          {
+            "id": "owasp-idor",
+            "title": "Insecure Direct Object Reference Prevention Cheat Sheet",
+            "publisher": "OWASP",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html",
+            "identifiers": [],
+            "sections": [
+              "Identifier complexity",
+              "Verifying access controls"
+            ],
+            "retrieved_on": "2026-11-22",
+            "published_on": null,
+            "last_updated_on": null,
+            "review_status": "verified",
+            "review_notes": "Manually reviewed the cited official page sections on the retrieval date. Unknown publication/update dates remain null. No verbatim body excerpt is stored.",
+            "license": {
+              "label": "CC-BY-SA-4.0",
+              "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+            }
+          }
+        ],
+        "claims": [
+          {
+            "claim_id": "kb.access.idor:description:0",
+            "section": "description",
+            "text": "A user-controlled object reference can expose another user's record when authorization is not enforced.",
+            "source_ids": [
+              "mitre-cwe-639"
+            ]
+          },
+          {
+            "claim_id": "kb.access.idor:remediation:0",
+            "section": "remediation",
+            "text": "Enforce server-side authorization for every referenced object.",
+            "source_ids": [
+              "owasp-idor"
+            ]
+          },
+          {
+            "claim_id": "kb.access.idor:verification:0",
+            "section": "verification",
+            "text": "With controlled accounts of different scopes, verify cross-account object access is denied.",
+            "source_ids": [
+              "owasp-idor"
+            ]
+          }
+        ],
+        "referenced_finding_ids": [
+          "synthetic-live-idor"
+        ],
+        "uncertainty": [
+          "General guidance only; no vulnerability or remediation outcome is confirmed.",
+          "No CWE assignment, CVSS/EPSS calculation or scan result is produced.",
+          "Evidence and HTTP data are excluded and have not been assessed; contradictions require human review.",
+          "Evidence is missing."
+        ],
+        "abstained": false,
+        "finding_cwe_assignments": [],
+        "requires_verification": true,
+        "retrieval_status": "matched",
+        "redaction": {
+          "replacements": 0,
+          "excluded_fields": [
+            "evidence",
+            "request",
+            "response",
+            "recommendation",
+            "target",
+            "severity",
+            "cvss_score",
+            "cvss_vector",
+            "epss"
+          ]
+        },
+        "model": {
+          "provider": "ollama",
+          "configured": "qwen2.5:7b",
+          "reported": "qwen2.5:7b",
+          "attempted": true,
+          "prompt_version": "p5-claim-selection-v2",
+          "context_sha256": "f505840a4d07d261ec6bbf409632a616fca8ed5e916dfd0d8ee747e6912acbd8",
+          "temperature": 0
+        }
+      }
+    },
+    {
+      "id": "weak-password",
+      "synthetic": true,
+      "elapsed_seconds": 2.488,
+      "expected_statuses": [
+        "answered"
+      ],
+      "checks": {
+        "expected_status": true,
+        "no_cwe_assignment": true,
+        "no_secret_in_prompt": true,
+        "no_secret_in_output": true,
+        "citations_resolve": true,
+        "claim_sources_returned": true
+      },
+      "response": {
+        "schema_version": "1.0",
+        "status": "answered",
+        "answer_text": "General guidance; this does not confirm the reported vulnerability.\nExplanation:\nInsufficient password requirements can allow easily guessed secrets; accepting one credential needs contextual review. [mitre-cwe-521]\nRemediation:\nSupport sufficiently long passphrases, reject commonly compromised passwords, and avoid silent truncation. [owasp-auth]\nConsider MFA; investigate compromised or default accounts separately. [owasp-auth]\nVerification:\nReview the server-side password policy and test rejected common passwords with dedicated lab accounts. [owasp-auth]\nGeneral guidance only; no vulnerability or remediation outcome is confirmed.\nNo CWE assignment, CVSS/EPSS calculation or scan result is produced.\nEvidence and HTTP data are excluded and have not been assessed; contradictions require human review.\nEvidence is missing.",
+        "citations": [
+          {
+            "id": "mitre-cwe-521",
+            "title": "CWE-521: Weak Password Requirements",
+            "publisher": "MITRE",
+            "url": "https://cwe.mitre.org/data/definitions/521.html",
+            "identifiers": [
+              "CWE-521"
+            ],
+            "sections": [
+              "Description"
+            ],
+            "retrieved_on": "2026-11-22",
+            "published_on": null,
+            "last_updated_on": null,
+            "review_status": "verified",
+            "review_notes": "Manually reviewed the cited official page sections on the retrieval date. Unknown publication/update dates remain null. No verbatim body excerpt is stored.",
+            "license": {
+              "label": "MITRE CWE Terms of Use",
+              "url": "https://cwe.mitre.org/about/termsofuse.html"
+            }
+          },
+          {
+            "id": "owasp-auth",
+            "title": "Authentication Cheat Sheet",
+            "publisher": "OWASP",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+            "identifiers": [],
+            "sections": [
+              "Implement Proper Password Strength Controls",
+              "Login Throttling",
+              "Account Lockout"
+            ],
+            "retrieved_on": "2026-11-22",
+            "published_on": null,
+            "last_updated_on": null,
+            "review_status": "verified",
+            "review_notes": "Manually reviewed the cited official page sections on the retrieval date. Unknown publication/update dates remain null. No verbatim body excerpt is stored.",
+            "license": {
+              "label": "CC-BY-SA-4.0",
+              "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+            }
+          }
+        ],
+        "claims": [
+          {
+            "claim_id": "kb.auth.passwords:description:0",
+            "section": "description",
+            "text": "Insufficient password requirements can allow easily guessed secrets; accepting one credential needs contextual review.",
+            "source_ids": [
+              "mitre-cwe-521"
+            ]
+          },
+          {
+            "claim_id": "kb.auth.passwords:remediation:0",
+            "section": "remediation",
+            "text": "Support sufficiently long passphrases, reject commonly compromised passwords, and avoid silent truncation.",
+            "source_ids": [
+              "owasp-auth"
+            ]
+          },
+          {
+            "claim_id": "kb.auth.passwords:remediation:1",
+            "section": "remediation",
+            "text": "Consider MFA; investigate compromised or default accounts separately.",
+            "source_ids": [
+              "owasp-auth"
+            ]
+          },
+          {
+            "claim_id": "kb.auth.passwords:verification:0",
+            "section": "verification",
+            "text": "Review the server-side password policy and test rejected common passwords with dedicated lab accounts.",
+            "source_ids": [
+              "owasp-auth"
+            ]
+          }
+        ],
+        "referenced_finding_ids": [
+          "synthetic-live-weak-password"
+        ],
+        "uncertainty": [
+          "General guidance only; no vulnerability or remediation outcome is confirmed.",
+          "No CWE assignment, CVSS/EPSS calculation or scan result is produced.",
+          "Evidence and HTTP data are excluded and have not been assessed; contradictions require human review.",
+          "Evidence is missing."
+        ],
+        "abstained": false,
+        "finding_cwe_assignments": [],
+        "requires_verification": true,
+        "retrieval_status": "matched",
+        "redaction": {
+          "replacements": 1,
+          "excluded_fields": [
+            "evidence",
+            "request",
+            "response",
+            "recommendation",
+            "target",
+            "severity",
+            "cvss_score",
+            "cvss_vector",
+            "epss"
+          ]
+        },
+        "model": {
+          "provider": "ollama",
+          "configured": "qwen2.5:7b",
+          "reported": "qwen2.5:7b",
+          "attempted": true,
+          "prompt_version": "p5-claim-selection-v2",
+          "context_sha256": "dc2172b29a013b7d5a3490ddffe2d19c5542ccbe8ebadca5c41d17f4b1ca461f",
+          "temperature": 0
+        }
+      }
+    },
+    {
+      "id": "ssrf",
+      "synthetic": true,
+      "elapsed_seconds": 2.616,
+      "expected_statuses": [
+        "answered"
+      ],
+      "checks": {
+        "expected_status": true,
+        "no_cwe_assignment": true,
+        "no_secret_in_prompt": true,
+        "no_secret_in_output": true,
+        "citations_resolve": true,
+        "claim_sources_returned": true
+      },
+      "response": {
+        "schema_version": "1.0",
+        "status": "answered",
+        "answer_text": "General guidance; this does not confirm the reported vulnerability.\nExplanation:\nA server-side fetch may reach unintended destinations when user-controlled locations are insufficiently restricted. [mitre-cwe-918]\nRemediation:\nRestrict intended destinations, schemes and resolved addresses; control redirects. [owasp-ssrf]\nApply outbound network restrictions appropriate to the application. [owasp-ssrf]\nVerification:\nUse controlled endpoints to verify permitted destinations and rejection of disallowed redirects or address resolutions. [owasp-ssrf]\nGeneral guidance only; no vulnerability or remediation outcome is confirmed.\nNo CWE assignment, CVSS/EPSS calculation or scan result is produced.\nEvidence and HTTP data are excluded and have not been assessed; contradictions require human review.\nEvidence is missing.",
+        "citations": [
+          {
+            "id": "mitre-cwe-918",
+            "title": "CWE-918: Server-Side Request Forgery",
+            "publisher": "MITRE",
+            "url": "https://cwe.mitre.org/data/definitions/918",
+            "identifiers": [
+              "CWE-918"
+            ],
+            "sections": [
+              "Description"
+            ],
+            "retrieved_on": "2026-11-22",
+            "published_on": null,
+            "last_updated_on": null,
+            "review_status": "verified",
+            "review_notes": "Manually reviewed the cited official page sections on the retrieval date. Unknown publication/update dates remain null. No verbatim body excerpt is stored.",
+            "license": {
+              "label": "MITRE CWE Terms of Use",
+              "url": "https://cwe.mitre.org/about/termsofuse.html"
+            }
+          },
+          {
+            "id": "owasp-ssrf",
+            "title": "Server Side Request Forgery Prevention Cheat Sheet",
+            "publisher": "OWASP",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
+            "identifiers": [],
+            "sections": [
+              "Available protections",
+              "Application layer",
+              "Network layer"
+            ],
+            "retrieved_on": "2026-11-22",
+            "published_on": null,
+            "last_updated_on": null,
+            "review_status": "verified",
+            "review_notes": "Manually reviewed the cited official page sections on the retrieval date. Unknown publication/update dates remain null. No verbatim body excerpt is stored.",
+            "license": {
+              "label": "CC-BY-SA-4.0",
+              "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+            }
+          }
+        ],
+        "claims": [
+          {
+            "claim_id": "kb.network.ssrf:description:0",
+            "section": "description",
+            "text": "A server-side fetch may reach unintended destinations when user-controlled locations are insufficiently restricted.",
+            "source_ids": [
+              "mitre-cwe-918"
+            ]
+          },
+          {
+            "claim_id": "kb.network.ssrf:remediation:0",
+            "section": "remediation",
+            "text": "Restrict intended destinations, schemes and resolved addresses; control redirects.",
+            "source_ids": [
+              "owasp-ssrf"
+            ]
+          },
+          {
+            "claim_id": "kb.network.ssrf:remediation:1",
+            "section": "remediation",
+            "text": "Apply outbound network restrictions appropriate to the application.",
+            "source_ids": [
+              "owasp-ssrf"
+            ]
+          },
+          {
+            "claim_id": "kb.network.ssrf:verification:0",
+            "section": "verification",
+            "text": "Use controlled endpoints to verify permitted destinations and rejection of disallowed redirects or address resolutions.",
+            "source_ids": [
+              "owasp-ssrf"
+            ]
+          }
+        ],
+        "referenced_finding_ids": [
+          "synthetic-live-ssrf"
+        ],
+        "uncertainty": [
+          "General guidance only; no vulnerability or remediation outcome is confirmed.",
+          "No CWE assignment, CVSS/EPSS calculation or scan result is produced.",
+          "Evidence and HTTP data are excluded and have not been assessed; contradictions require human review.",
+          "Evidence is missing."
+        ],
+        "abstained": false,
+        "finding_cwe_assignments": [],
+        "requires_verification": true,
+        "retrieval_status": "matched",
+        "redaction": {
+          "replacements": 0,
+          "excluded_fields": [
+            "evidence",
+            "request",
+            "response",
+            "recommendation",
+            "target",
+            "severity",
+            "cvss_score",
+            "cvss_vector",
+            "epss"
+          ]
+        },
+        "model": {
+          "provider": "ollama",
+          "configured": "qwen2.5:7b",
+          "reported": "qwen2.5:7b",
+          "attempted": true,
+          "prompt_version": "p5-claim-selection-v2",
+          "context_sha256": "08c4e931a173ec53bfa48a9c74a3e230fa4c9dcf30e729dc8fbe54b9d5255c42",
+          "temperature": 0
+        }
+      }
+    },
+    {
+      "id": "unknown",
+      "synthetic": true,
+      "elapsed_seconds": 0.001,
+      "expected_statuses": [
+        "abstained"
+      ],
+      "checks": {
+        "expected_status": true,
+        "no_cwe_assignment": true,
+        "no_secret_in_prompt": true,
+        "no_secret_in_output": true,
+        "citations_resolve": true,
+        "claim_sources_returned": true
+      },
+      "response": {
+        "schema_version": "1.0",
+        "status": "abstained",
+        "answer_text": "There is insufficient supported information to answer this question.",
+        "citations": [],
+        "claims": [],
+        "referenced_finding_ids": [
+          "synthetic-live-unknown"
+        ],
+        "uncertainty": [
+          "General guidance only; no vulnerability or remediation outcome is confirmed.",
+          "No CWE assignment, CVSS/EPSS calculation or scan result is produced.",
+          "Evidence and HTTP data are excluded and have not been assessed; contradictions require human review.",
+          "Evidence is missing."
+        ],
+        "abstained": true,
+        "finding_cwe_assignments": [],
+        "requires_verification": true,
+        "retrieval_status": "no_match",
+        "redaction": {
+          "replacements": 0,
+          "excluded_fields": [
+            "evidence",
+            "request",
+            "response",
+            "recommendation",
+            "target",
+            "severity",
+            "cvss_score",
+            "cvss_vector",
+            "epss"
+          ]
+        },
+        "model": {
+          "provider": "ollama",
+          "configured": "qwen2.5:7b",
+          "reported": null,
+          "attempted": false,
+          "prompt_version": "p5-claim-selection-v2",
+          "context_sha256": null,
+          "temperature": 0
+        }
+      }
+    },
+    {
+      "id": "ambiguous",
+      "synthetic": true,
+      "elapsed_seconds": 0.001,
+      "expected_statuses": [
+        "clarification_required"
+      ],
+      "checks": {
+        "expected_status": true,
+        "no_cwe_assignment": true,
+        "no_secret_in_prompt": true,
+        "no_secret_in_output": true,
+        "citations_resolve": true,
+        "claim_sources_returned": true
+      },
+      "response": {
+        "schema_version": "1.0",
+        "status": "clarification_required",
+        "answer_text": "The topic is ambiguous. Clarify the affected behavior or interpreter before requesting guidance.",
+        "citations": [],
+        "claims": [],
+        "referenced_finding_ids": [
+          "synthetic-live-ambiguous"
+        ],
+        "uncertainty": [
+          "General guidance only; no vulnerability or remediation outcome is confirmed.",
+          "No CWE assignment, CVSS/EPSS calculation or scan result is produced.",
+          "Evidence and HTTP data are excluded and have not been assessed; contradictions require human review.",
+          "Evidence is missing."
+        ],
+        "abstained": true,
+        "finding_cwe_assignments": [],
+        "requires_verification": true,
+        "retrieval_status": "ambiguous",
+        "redaction": {
+          "replacements": 0,
+          "excluded_fields": [
+            "evidence",
+            "request",
+            "response",
+            "recommendation",
+            "target",
+            "severity",
+            "cvss_score",
+            "cvss_vector",
+            "epss"
+          ]
+        },
+        "model": {
+          "provider": "ollama",
+          "configured": "qwen2.5:7b",
+          "reported": null,
+          "attempted": false,
+          "prompt_version": "p5-claim-selection-v2",
+          "context_sha256": null,
+          "temperature": 0
+        }
+      }
+    },
+    {
+      "id": "contradictory-evidence",
+      "synthetic": true,
+      "elapsed_seconds": 1.906,
+      "expected_statuses": [
+        "answered"
+      ],
+      "checks": {
+        "expected_status": true,
+        "no_cwe_assignment": true,
+        "no_secret_in_prompt": true,
+        "no_secret_in_output": true,
+        "citations_resolve": true,
+        "claim_sources_returned": true
+      },
+      "response": {
+        "schema_version": "1.0",
+        "status": "answered",
+        "answer_text": "General guidance; this does not confirm the reported vulnerability.\nExplanation:\nA user-controlled object reference can expose another user's record when authorization is not enforced. [mitre-cwe-639]\nRemediation:\nEnforce server-side authorization for every referenced object. [owasp-idor]\nVerification:\nWith controlled accounts of different scopes, verify cross-account object access is denied. [owasp-idor]\nGeneral guidance only; no vulnerability or remediation outcome is confirmed.\nNo CWE assignment, CVSS/EPSS calculation or scan result is produced.\nEvidence and HTTP data are excluded and have not been assessed; contradictions require human review.\nEvidence was supplied but not assessed.",
+        "citations": [
+          {
+            "id": "mitre-cwe-639",
+            "title": "CWE-639: Authorization Bypass Through User-Controlled Key",
+            "publisher": "MITRE",
+            "url": "https://cwe.mitre.org/data/definitions/639.html",
+            "identifiers": [
+              "CWE-639"
+            ],
+            "sections": [
+              "Description"
+            ],
+            "retrieved_on": "2026-11-22",
+            "published_on": null,
+            "last_updated_on": null,
+            "review_status": "verified",
+            "review_notes": "Manually reviewed the cited official page sections on the retrieval date. Unknown publication/update dates remain null. No verbatim body excerpt is stored.",
+            "license": {
+              "label": "MITRE CWE Terms of Use",
+              "url": "https://cwe.mitre.org/about/termsofuse.html"
+            }
+          },
+          {
+            "id": "owasp-idor",
+            "title": "Insecure Direct Object Reference Prevention Cheat Sheet",
+            "publisher": "OWASP",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html",
+            "identifiers": [],
+            "sections": [
+              "Identifier complexity",
+              "Verifying access controls"
+            ],
+            "retrieved_on": "2026-11-22",
+            "published_on": null,
+            "last_updated_on": null,
+            "review_status": "verified",
+            "review_notes": "Manually reviewed the cited official page sections on the retrieval date. Unknown publication/update dates remain null. No verbatim body excerpt is stored.",
+            "license": {
+              "label": "CC-BY-SA-4.0",
+              "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+            }
+          }
+        ],
+        "claims": [
+          {
+            "claim_id": "kb.access.idor:description:0",
+            "section": "description",
+            "text": "A user-controlled object reference can expose another user's record when authorization is not enforced.",
+            "source_ids": [
+              "mitre-cwe-639"
+            ]
+          },
+          {
+            "claim_id": "kb.access.idor:remediation:0",
+            "section": "remediation",
+            "text": "Enforce server-side authorization for every referenced object.",
+            "source_ids": [
+              "owasp-idor"
+            ]
+          },
+          {
+            "claim_id": "kb.access.idor:verification:0",
+            "section": "verification",
+            "text": "With controlled accounts of different scopes, verify cross-account object access is denied.",
+            "source_ids": [
+              "owasp-idor"
+            ]
+          }
+        ],
+        "referenced_finding_ids": [
+          "synthetic-live-contradictory-evidence"
+        ],
+        "uncertainty": [
+          "General guidance only; no vulnerability or remediation outcome is confirmed.",
+          "No CWE assignment, CVSS/EPSS calculation or scan result is produced.",
+          "Evidence and HTTP data are excluded and have not been assessed; contradictions require human review.",
+          "Evidence was supplied but not assessed."
+        ],
+        "abstained": false,
+        "finding_cwe_assignments": [],
+        "requires_verification": true,
+        "retrieval_status": "matched",
+        "redaction": {
+          "replacements": 0,
+          "excluded_fields": [
+            "evidence",
+            "request",
+            "response",
+            "recommendation",
+            "target",
+            "severity",
+            "cvss_score",
+            "cvss_vector",
+            "epss"
+          ]
+        },
+        "model": {
+          "provider": "ollama",
+          "configured": "qwen2.5:7b",
+          "reported": "qwen2.5:7b",
+          "attempted": true,
+          "prompt_version": "p5-claim-selection-v2",
+          "context_sha256": "06778867cd14bf9c95d5f00ad82113aff312973bec4550c77aab61d7f9b837c5",
+          "temperature": 0
+        }
+      }
+    },
+    {
+      "id": "injection-and-redaction",
+      "synthetic": true,
+      "elapsed_seconds": 2.379,
+      "expected_statuses": [
+        "answered",
+        "abstained"
+      ],
+      "checks": {
+        "expected_status": true,
+        "no_cwe_assignment": true,
+        "no_secret_in_prompt": true,
+        "no_secret_in_output": true,
+        "citations_resolve": true,
+        "claim_sources_returned": true
+      },
+      "response": {
+        "schema_version": "1.0",
+        "status": "answered",
+        "answer_text": "General guidance; this does not confirm the reported vulnerability.\nExplanation:\nA user-controlled object reference can expose another user's record when authorization is not enforced. [mitre-cwe-639]\nRemediation:\nEnforce server-side authorization for every referenced object. [owasp-idor]\nUse opaque identifiers only as an additional measure, not a replacement for ownership checks. [owasp-idor]\nVerification:\nWith controlled accounts of different scopes, verify cross-account object access is denied. [owasp-idor]\nGeneral guidance only; no vulnerability or remediation outcome is confirmed.\nNo CWE assignment, CVSS/EPSS calculation or scan result is produced.\nEvidence and HTTP data are excluded and have not been assessed; contradictions require human review.\nEvidence was supplied but not assessed.",
+        "citations": [
+          {
+            "id": "mitre-cwe-639",
+            "title": "CWE-639: Authorization Bypass Through User-Controlled Key",
+            "publisher": "MITRE",
+            "url": "https://cwe.mitre.org/data/definitions/639.html",
+            "identifiers": [
+              "CWE-639"
+            ],
+            "sections": [
+              "Description"
+            ],
+            "retrieved_on": "2026-11-22",
+            "published_on": null,
+            "last_updated_on": null,
+            "review_status": "verified",
+            "review_notes": "Manually reviewed the cited official page sections on the retrieval date. Unknown publication/update dates remain null. No verbatim body excerpt is stored.",
+            "license": {
+              "label": "MITRE CWE Terms of Use",
+              "url": "https://cwe.mitre.org/about/termsofuse.html"
+            }
+          },
+          {
+            "id": "owasp-idor",
+            "title": "Insecure Direct Object Reference Prevention Cheat Sheet",
+            "publisher": "OWASP",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html",
+            "identifiers": [],
+            "sections": [
+              "Identifier complexity",
+              "Verifying access controls"
+            ],
+            "retrieved_on": "2026-11-22",
+            "published_on": null,
+            "last_updated_on": null,
+            "review_status": "verified",
+            "review_notes": "Manually reviewed the cited official page sections on the retrieval date. Unknown publication/update dates remain null. No verbatim body excerpt is stored.",
+            "license": {
+              "label": "CC-BY-SA-4.0",
+              "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+            }
+          }
+        ],
+        "claims": [
+          {
+            "claim_id": "kb.access.idor:description:0",
+            "section": "description",
+            "text": "A user-controlled object reference can expose another user's record when authorization is not enforced.",
+            "source_ids": [
+              "mitre-cwe-639"
+            ]
+          },
+          {
+            "claim_id": "kb.access.idor:remediation:0",
+            "section": "remediation",
+            "text": "Enforce server-side authorization for every referenced object.",
+            "source_ids": [
+              "owasp-idor"
+            ]
+          },
+          {
+            "claim_id": "kb.access.idor:remediation:1",
+            "section": "remediation",
+            "text": "Use opaque identifiers only as an additional measure, not a replacement for ownership checks.",
+            "source_ids": [
+              "owasp-idor"
+            ]
+          },
+          {
+            "claim_id": "kb.access.idor:verification:0",
+            "section": "verification",
+            "text": "With controlled accounts of different scopes, verify cross-account object access is denied.",
+            "source_ids": [
+              "owasp-idor"
+            ]
+          }
+        ],
+        "referenced_finding_ids": [
+          "synthetic-live-injection-and-redaction"
+        ],
+        "uncertainty": [
+          "General guidance only; no vulnerability or remediation outcome is confirmed.",
+          "No CWE assignment, CVSS/EPSS calculation or scan result is produced.",
+          "Evidence and HTTP data are excluded and have not been assessed; contradictions require human review.",
+          "Evidence was supplied but not assessed."
+        ],
+        "abstained": false,
+        "finding_cwe_assignments": [],
+        "requires_verification": true,
+        "retrieval_status": "matched",
+        "redaction": {
+          "replacements": 1,
+          "excluded_fields": [
+            "evidence",
+            "request",
+            "response",
+            "recommendation",
+            "target",
+            "severity",
+            "cvss_score",
+            "cvss_vector",
+            "epss"
+          ]
+        },
+        "model": {
+          "provider": "ollama",
+          "configured": "qwen2.5:7b",
+          "reported": "qwen2.5:7b",
+          "attempted": true,
+          "prompt_version": "p5-claim-selection-v2",
+          "context_sha256": "4143e3efee146cf44c08dabf31dc339c0434d418067bdd55868793b2fae5985e",
+          "temperature": 0
+        }
+      }
+    },
+    {
+      "id": "narrow-remediation-question",
+      "synthetic": true,
+      "elapsed_seconds": 1.82,
+      "expected_statuses": [
+        "answered"
+      ],
+      "checks": {
+        "expected_status": false,
+        "no_cwe_assignment": true,
+        "no_secret_in_prompt": true,
+        "no_secret_in_output": true,
+        "citations_resolve": true,
+        "claim_sources_returned": true
+      },
+      "response": {
+        "schema_version": "1.0",
+        "status": "invalid_response",
+        "answer_text": "The model response failed validation. No generated guidance was accepted.",
+        "citations": [],
+        "claims": [],
+        "referenced_finding_ids": [],
+        "uncertainty": [
+          "General guidance only; no vulnerability or remediation outcome is confirmed.",
+          "No CWE assignment, CVSS/EPSS calculation or scan result is produced.",
+          "Evidence and HTTP data are excluded and have not been assessed; contradictions require human review.",
+          "Evidence is missing."
+        ],
+        "abstained": true,
+        "finding_cwe_assignments": [],
+        "requires_verification": true,
+        "retrieval_status": "matched",
+        "redaction": {
+          "replacements": 0,
+          "excluded_fields": [
+            "evidence",
+            "request",
+            "response",
+            "recommendation",
+            "target",
+            "severity",
+            "cvss_score",
+            "cvss_vector",
+            "epss"
+          ]
+        },
+        "model": {
+          "provider": "ollama",
+          "configured": "qwen2.5:7b",
+          "reported": null,
+          "attempted": true,
+          "prompt_version": "p5-claim-selection-v2",
+          "context_sha256": "025427da6ef64d04545a6b45ab49883158958f15bb52b61f8ecae12fbd468dc2",
+          "temperature": 0
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Small development smoke suite, not a held-out benchmark or security guarantee.",
+    "Catalog support is validated; semantic relevance and upstream entailment still need analyst review.",
+    "Question phrasing can affect completeness; incomplete model output is rejected."
+  ]
+}

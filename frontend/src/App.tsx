@@ -90,7 +90,7 @@ export default function App() {
             <Icon size={19} />
             <span>{label}</span>
             {to === '/assistant' && (
-              <span className="nav-planned">Unavailable</span>
+              <span className="nav-planned">Local</span>
             )}
           </Link>
         ))}

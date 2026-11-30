@@ -1,0 +1,91 @@
+{
+  "evaluation_kind": "react-import-real-sse-ollama",
+  "synthetic_fixture": true,
+  "browser_environment": "React/jsdom with real HTTP SSE and local Ollama; no mock model",
+  "executed_at_utc": "2026-11-22T22:18:03.874Z",
+  "endpoint": "http://127.0.0.1:8765/p5/assistant",
+  "report_fixture": "frontend/src/test/fixtures/p4-report.json",
+  "findings_imported": 3,
+  "request_fields": [
+    "question",
+    "context",
+    "finding"
+  ],
+  "latency_seconds": 3.7706625999999996,
+  "assertions_passed": true,
+  "response": {
+    "schema_version": "1.0",
+    "status": "answered",
+    "answer_text": "General guidance; this does not confirm the reported vulnerability.\nExplanation:\nInsufficient password requirements can allow easily guessed secrets; accepting one credential needs contextual review. [mitre-cwe-521]\nRemediation:\nSupport sufficiently long passphrases, reject commonly compromised passwords, and avoid silent truncation. [owasp-auth]\nConsider MFA; investigate compromised or default accounts separately. [owasp-auth]\nVerification:\nReview the server-side password policy and test rejected common passwords with dedicated lab accounts. [owasp-auth]\nGeneral guidance only; no vulnerability or remediation outcome is confirmed.\nNo CWE assignment, CVSS/EPSS calculation or scan result is produced.\nEvidence and HTTP data are excluded and have not been assessed; contradictions require human review.\nEvidence is excluded from this assistant request; review the original report separately.",
+    "sections": {
+      "description": [
+        {
+          "claim_id": "kb.auth.passwords:description:0",
+          "text": "Insufficient password requirements can allow easily guessed secrets; accepting one credential needs contextual review.",
+          "source_ids": [
+            "mitre-cwe-521"
+          ]
+        }
+      ],
+      "remediation": [
+        {
+          "claim_id": "kb.auth.passwords:remediation:0",
+          "text": "Support sufficiently long passphrases, reject commonly compromised passwords, and avoid silent truncation.",
+          "source_ids": [
+            "owasp-auth"
+          ]
+        },
+        {
+          "claim_id": "kb.auth.passwords:remediation:1",
+          "text": "Consider MFA; investigate compromised or default accounts separately.",
+          "source_ids": [
+            "owasp-auth"
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "claim_id": "kb.auth.passwords:verification:0",
+          "text": "Review the server-side password policy and test rejected common passwords with dedicated lab accounts.",
+          "source_ids": [
+            "owasp-auth"
+          ]
+        }
+      ]
+    },
+    "citations": [
+      {
+        "id": "mitre-cwe-521",
+        "title": "CWE-521: Weak Password Requirements",
+        "url": "https://cwe.mitre.org/data/definitions/521.html"
+      },
+      {
+        "id": "owasp-auth",
+        "title": "Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      }
+    ],
+    "referenced_finding_ids": [
+      "8b8ae254-ec16-436b-8864-1b42799446fb"
+    ],
+    "uncertainty": [
+      "General guidance only; no vulnerability or remediation outcome is confirmed.",
+      "No CWE assignment, CVSS/EPSS calculation or scan result is produced.",
+      "Evidence and HTTP data are excluded and have not been assessed; contradictions require human review.",
+      "Evidence is excluded from this assistant request; review the original report separately."
+    ],
+    "requires_verification": true,
+    "finding_cwe_assignments": [],
+    "abstained": false,
+    "model": {
+      "provider": "ollama",
+      "configured": "qwen2.5:7b",
+      "reported": "qwen2.5:7b",
+      "prompt_version": "p5-section-selection-v3"
+    },
+    "recovery": {
+      "applied": false,
+      "added_claim_ids": []
+    }
+  }
+}

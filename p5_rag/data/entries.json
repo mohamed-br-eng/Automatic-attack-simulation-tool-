@@ -1,0 +1,578 @@
+{
+  "schema_version": "1.0",
+  "entries": [
+    {
+      "id": "kb.auth.throttling",
+      "title": "Authentication attempt throttling",
+      "category": "Authentication failures",
+      "description": {
+        "text": "Insufficient restriction of repeated authentication failures can permit excessive guessing.",
+        "source_ids": [
+          "mitre-cwe-307"
+        ]
+      },
+      "aliases": [
+        "account lockout",
+        "login throttling",
+        "rate limiting",
+        "excessive authentication attempts",
+        "missing account lockout",
+        "verrouillage de compte",
+        "brute force"
+      ],
+      "category_aliases": [
+        "A07:2025 Authentication Failures"
+      ],
+      "plugins": [
+        "bruteforce",
+        "http_auth"
+      ],
+      "cwe_mappings": [
+        {
+          "id": "CWE-307",
+          "source_id": "mitre-cwe-307",
+          "relation": "concept_reference"
+        }
+      ],
+      "owasp_mappings": [
+        {
+          "id": "A07:2025",
+          "source_id": "owasp-2025-a07",
+          "relation": "concept_reference"
+        }
+      ],
+      "remediation": [
+        {
+          "text": "Apply account-aware attempt limits and bounded delays; assess lockout denial-of-service risks.",
+          "source_ids": [
+            "owasp-auth"
+          ]
+        },
+        {
+          "text": "Use MFA as an additional protection.",
+          "source_ids": [
+            "owasp-auth"
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "text": "In an authorized test, measure failed-attempt handling and confirm legitimate recovery remains possible.",
+          "source_ids": [
+            "owasp-auth"
+          ]
+        }
+      ],
+      "limitations": [
+        "A short sequence without blocking does not establish the full policy. Retrieval does not validate a scanner diagnosis."
+      ],
+      "source_ids": [
+        "owasp-auth",
+        "mitre-cwe-307",
+        "owasp-2025-a07"
+      ],
+      "review_status": "verified",
+      "reviewed_on": "2026-11-22",
+      "scanner_scope": "implemented"
+    },
+    {
+      "id": "kb.auth.passwords",
+      "title": "Weak password acceptance",
+      "category": "Authentication failures",
+      "description": {
+        "text": "Insufficient password requirements can allow easily guessed secrets; accepting one credential needs contextual review.",
+        "source_ids": [
+          "mitre-cwe-521"
+        ]
+      },
+      "aliases": [
+        "weak credentials",
+        "valid weak credentials",
+        "weak password",
+        "weak passwords",
+        "weak HTTP Basic auth",
+        "weak HTTP Digest auth",
+        "identifiants faibles",
+        "brute force"
+      ],
+      "category_aliases": [
+        "A07:2025 Authentication Failures"
+      ],
+      "plugins": [
+        "bruteforce",
+        "http_auth"
+      ],
+      "cwe_mappings": [
+        {
+          "id": "CWE-521",
+          "source_id": "mitre-cwe-521",
+          "relation": "concept_reference"
+        }
+      ],
+      "owasp_mappings": [
+        {
+          "id": "A07:2025",
+          "source_id": "owasp-2025-a07",
+          "relation": "concept_reference"
+        }
+      ],
+      "remediation": [
+        {
+          "text": "Support sufficiently long passphrases, reject commonly compromised passwords, and avoid silent truncation.",
+          "source_ids": [
+            "owasp-auth"
+          ]
+        },
+        {
+          "text": "Consider MFA; investigate compromised or default accounts separately.",
+          "source_ids": [
+            "owasp-auth"
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "text": "Review the server-side password policy and test rejected common passwords with dedicated lab accounts.",
+          "source_ids": [
+            "owasp-auth"
+          ]
+        }
+      ],
+      "limitations": [
+        "One successful login does not prove a system-wide weak-password policy, credential compromise, or CWE-521 on this finding."
+      ],
+      "source_ids": [
+        "owasp-auth",
+        "mitre-cwe-521",
+        "owasp-2025-a07"
+      ],
+      "review_status": "verified",
+      "reviewed_on": "2026-11-22",
+      "scanner_scope": "implemented"
+    },
+    {
+      "id": "kb.access.idor",
+      "title": "Object-level authorization and IDOR",
+      "category": "Broken access control",
+      "description": {
+        "text": "Insecure direct object reference, or IDOR, is an object-level authorization failure. A user changes a record identifier and the server allows access to another user's object without checking entitlement. The identifier may be in a URL, request body or filename. Knowing an identifier is not the same as having permission to use it.",
+        "source_ids": [
+          "mitre-cwe-639"
+        ]
+      },
+      "aliases": [
+        "idor",
+        "insecure direct object reference",
+        "object ownership",
+        "ownership check",
+        "sequential objects accessible",
+        "object accessible without ownership check",
+        "object-level authorization"
+      ],
+      "category_aliases": [
+        "A01:2025 Broken Access Control"
+      ],
+      "plugins": [
+        "access_control"
+      ],
+      "cwe_mappings": [
+        {
+          "id": "CWE-639",
+          "source_id": "mitre-cwe-639",
+          "relation": "concept_reference"
+        }
+      ],
+      "owasp_mappings": [
+        {
+          "id": "A01:2025",
+          "source_id": "owasp-2025-a01",
+          "relation": "concept_reference"
+        }
+      ],
+      "remediation": [
+        {
+          "text": "Authorize every object access on the server, using the authenticated user's permitted dataset rather than a lookup across all records. Apply the check consistently to reads and changes, including export or administrative operations. This prevents a valid identifier from bypassing the ownership or access policy.",
+          "source_ids": [
+            "owasp-idor"
+          ]
+        },
+        {
+          "text": "Opaque identifiers make guessing harder, but they cannot replace authorization. An identifier can still leak. Derive the current user from trusted session information instead of accepting a caller-supplied user ID as proof of identity. Check each access, even in multi-step flows.",
+          "source_ids": [
+            "owasp-idor"
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "text": "Create dedicated lab accounts with different access scopes and objects owned by each. Verify one account cannot read or change the other's objects, while permitted same-account operations still work. Repeat across supported operations and both predictable and opaque identifiers. Check actual data and effects rather than relying on an HTTP status alone.",
+          "source_ids": [
+            "owasp-idor"
+          ]
+        }
+      ],
+      "limitations": [
+        "A 200 response or sequential identifier alone does not establish unauthorized data exposure."
+      ],
+      "source_ids": [
+        "owasp-idor",
+        "mitre-cwe-639",
+        "owasp-2025-a01"
+      ],
+      "review_status": "verified",
+      "reviewed_on": "2026-11-22",
+      "scanner_scope": "implemented"
+    },
+    {
+      "id": "kb.network.ssrf",
+      "title": "Server-side request forgery",
+      "category": "Broken access control",
+      "description": {
+        "text": "Server-side request forgery, or SSRF, occurs when user-controlled input steers a server-side request to an unintended destination. The request uses the server's network position rather than the user's, potentially reaching services the user cannot access directly. URL parsing, allowed destinations and redirects therefore need controls at the server's outbound request boundary.",
+        "source_ids": [
+          "mitre-cwe-918"
+        ]
+      },
+      "aliases": [
+        "ssrf",
+        "server side request forgery",
+        "server-side request forgery"
+      ],
+      "category_aliases": [
+        "A01:2025 Broken Access Control"
+      ],
+      "plugins": [
+        "access_control"
+      ],
+      "cwe_mappings": [
+        {
+          "id": "CWE-918",
+          "source_id": "mitre-cwe-918",
+          "relation": "concept_reference"
+        }
+      ],
+      "owasp_mappings": [
+        {
+          "id": "A01:2025",
+          "source_id": "owasp-2025-a01",
+          "relation": "concept_reference"
+        }
+      ],
+      "remediation": [
+        {
+          "text": "Define the destinations the feature genuinely needs. When they are known, allow only those application-owned hosts, addresses and protocols, using a reliable parser and explicit comparisons. Disable automatic redirects or validate every permitted destination again; a trusted initial URL must not redirect around the destination policy.",
+          "source_ids": [
+            "owasp-ssrf"
+          ]
+        },
+        {
+          "text": "Restrict outbound network access as well as validating input. Permit only the connections the feature requires, so an application-layer mistake does not automatically expose the entire internal network. Keep application and network controls complementary.",
+          "source_ids": [
+            "owasp-ssrf"
+          ]
+        },
+        {
+          "text": "If arbitrary external destinations are a real requirement, account for private and local addresses, IPv4 and IPv6, and DNS resolution changes. Validate resolved addresses and monitor allowlisted domains for unexpected internal resolutions. A hostname string check alone is not a complete SSRF defense.",
+          "source_ids": [
+            "owasp-ssrf"
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "text": "In an authorized lab, use controlled endpoints to test permitted destinations and rejection of disallowed addresses, protocols and redirects. Include DNS-resolution and address-family cases relevant to the implementation. Confirm the outbound network policy independently. These are defensive checks; do not use real cloud metadata or unrelated internal services as test targets.",
+          "source_ids": [
+            "owasp-ssrf"
+          ]
+        }
+      ],
+      "limitations": [
+        "A metadata-like response fragment does not prove cloud credential theft. Do not probe real metadata endpoints as verification."
+      ],
+      "source_ids": [
+        "owasp-ssrf",
+        "mitre-cwe-918",
+        "owasp-2025-a01"
+      ],
+      "review_status": "verified",
+      "reviewed_on": "2026-11-22",
+      "scanner_scope": "implemented"
+    },
+    {
+      "id": "kb.web.http-methods",
+      "title": "HTTP method restrictions",
+      "category": "HTTP method authorization",
+      "description": {
+        "text": "HTTP methods need explicit authorization and a business-appropriate allowlist.",
+        "source_ids": [
+          "owasp-rest"
+        ]
+      },
+      "aliases": [
+        "dangerous HTTP methods",
+        "unnecessary HTTP methods",
+        "HTTP method allowlist",
+        "HTTP methods enabled"
+      ],
+      "category_aliases": [
+        "HTTP method authorization"
+      ],
+      "plugins": [
+        "access_control"
+      ],
+      "cwe_mappings": [],
+      "owasp_mappings": [],
+      "remediation": [
+        {
+          "text": "Allow only required methods and enforce caller authorization for each resource and action.",
+          "source_ids": [
+            "owasp-rest"
+          ]
+        },
+        {
+          "text": "Reject methods outside the allowlist with an appropriate method-not-allowed response.",
+          "source_ids": [
+            "owasp-rest"
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "text": "In a controlled environment, compare authorized and unauthorized method handling and check actual effects.",
+          "source_ids": [
+            "owasp-rest"
+          ]
+        }
+      ],
+      "limitations": [
+        "An OPTIONS advertisement or a non-405 status alone does not prove a destructive action succeeded. No CWE is assigned to this broad topic."
+      ],
+      "source_ids": [
+        "owasp-rest"
+      ],
+      "review_status": "verified",
+      "reviewed_on": "2026-11-22",
+      "scanner_scope": "implemented"
+    },
+    {
+      "id": "kb.injection.sql",
+      "title": "SQL injection prevention",
+      "category": "Injection",
+      "description": {
+        "text": "SQL injection occurs when untrusted input becomes part of a database query's instructions instead of remaining a data value. A query built by concatenating input can therefore perform a different operation from the one intended. The consequences depend on the database account's permissions and may include reading or changing records.",
+        "source_ids": [
+          "mitre-cwe-89"
+        ]
+      },
+      "aliases": [
+        "sql injection",
+        "sqli",
+        "injection sql",
+        "parameterized queries"
+      ],
+      "category_aliases": [
+        "A05:2025 Injection"
+      ],
+      "plugins": [
+        "sqli"
+      ],
+      "cwe_mappings": [
+        {
+          "id": "CWE-89",
+          "source_id": "mitre-cwe-89",
+          "relation": "concept_reference"
+        }
+      ],
+      "owasp_mappings": [
+        {
+          "id": "A05:2025",
+          "source_id": "owasp-2025-a05",
+          "relation": "concept_reference"
+        }
+      ],
+      "remediation": [
+        {
+          "text": "Replace string-concatenated queries with parameterized queries. Define SQL structure first, then bind every untrusted value through the database driver's parameter API. Binding keeps the value separate from SQL syntax, so special characters remain data. Apply this to queries built from request input, stored data and other services; an ORM alone does not guarantee safe query construction.",
+          "source_ids": [
+            "owasp-sqli"
+          ]
+        },
+        {
+          "text": "Choose dynamic table names, column names and sort directions from fixed application-owned mappings. Parameter markers generally represent values, not these SQL identifiers. Type and format validation add useful checks but do not make concatenation safe.",
+          "source_ids": [
+            "owasp-sqli"
+          ]
+        },
+        {
+          "text": "Give the application database account only the operations and objects it needs, avoiding administrative privileges. This limits potential damage but does not replace parameterization. Review dynamic SQL inside stored procedures as well as their callers.",
+          "source_ids": [
+            "owasp-sqli"
+          ]
+        },
+        {
+          "text": "OWASP illustrates JDBC binding with this fragment. It assumes an existing `connection`, a `query` containing a value placeholder, and a `customerName` value:\n\n```java\nPreparedStatement statement = connection.prepareStatement(query);\nstatement.setString(1, customerName);\nResultSet results = statement.executeQuery();\n```",
+          "source_ids": [
+            "owasp-sqli"
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "text": "Review application queries and stored procedures for remaining concatenation. Confirm values are bound and identifiers use fixed mappings. In an authorized lab, add regression cases containing SQL-significant characters and verify they remain data while legitimate queries still work; a clean scan alone is not proof.",
+          "source_ids": [
+            "owasp-sqli"
+          ]
+        }
+      ],
+      "limitations": [
+        "A database error or timing anomaly alone is not confirmation. Do not infer a specific CVE or database compromise."
+      ],
+      "source_ids": [
+        "owasp-sqli",
+        "mitre-cwe-89",
+        "owasp-2025-a05"
+      ],
+      "review_status": "verified",
+      "reviewed_on": "2026-11-22",
+      "scanner_scope": "planned"
+    },
+    {
+      "id": "kb.injection.xss",
+      "title": "Cross-site scripting prevention",
+      "category": "Injection",
+      "description": {
+        "text": "Cross-site scripting, or XSS, happens when a web application places untrusted data into a page in a way that lets the browser interpret it as executable content. The issue is the output context and API used, not simply the presence of a particular input string. A missed rendering path can undermine otherwise protected pages.",
+        "source_ids": [
+          "mitre-cwe-79"
+        ]
+      },
+      "aliases": [
+        "cross site scripting",
+        "cross-site scripting",
+        "xss",
+        "reflected input in HTML response"
+      ],
+      "category_aliases": [
+        "A05:2025 Injection"
+      ],
+      "plugins": [
+        "xss"
+      ],
+      "cwe_mappings": [
+        {
+          "id": "CWE-79",
+          "source_id": "mitre-cwe-79",
+          "relation": "concept_reference"
+        }
+      ],
+      "owasp_mappings": [
+        {
+          "id": "A05:2025",
+          "source_id": "owasp-2025-a05",
+          "relation": "concept_reference"
+        }
+      ],
+      "remediation": [
+        {
+          "text": "Keep framework auto-escaping enabled and prefer APIs that insert text instead of parsing HTML. When inserting values into HTML, attributes, JavaScript, CSS or URLs, use the protection appropriate to that specific context. One generic encoder or input filter cannot protect every browser interpretation.",
+          "source_ids": [
+            "owasp-xss"
+          ]
+        },
+        {
+          "text": "When the feature genuinely accepts user-authored HTML, use a maintained HTML sanitizer. Do not alter sanitized content through an unsafe transformation afterwards. Treat CSP as an additional control, not a substitute for safe rendering and sanitization; framework escape hatches can reintroduce the weakness.",
+          "source_ids": [
+            "owasp-xss"
+          ]
+        },
+        {
+          "text": "For plain text in an ordinary element, OWASP demonstrates:\n\n```javascript\nelem.textContent = dangerVariable;\n```\nThis creates text without parsing HTML. Pass the original value rather than pre-encoding it, and do not apply this pattern to script or style content.",
+          "source_ids": [
+            "owasp-xss"
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "text": "Trace each untrusted input to its rendering context and check the selected encoder, safe sink or sanitizer. Add authorized regression cases for the relevant contexts and confirm text stays text while intended formatting still works. Review framework bypasses and sanitizer updates; a visible reflection alone does not establish executable XSS.",
+          "source_ids": [
+            "owasp-xss"
+          ]
+        }
+      ],
+      "limitations": [
+        "Reflection alone does not prove script execution. Encoding must match the destination context."
+      ],
+      "source_ids": [
+        "owasp-xss",
+        "mitre-cwe-79",
+        "owasp-2025-a05"
+      ],
+      "review_status": "verified",
+      "reviewed_on": "2026-11-22",
+      "scanner_scope": "planned"
+    },
+    {
+      "id": "kb.web.csp",
+      "title": "Content Security Policy hardening",
+      "category": "Security misconfiguration",
+      "description": {
+        "text": "CSP is an additional browser protection; its absence does not itself establish XSS.",
+        "source_ids": [
+          "owasp-csp"
+        ]
+      },
+      "aliases": [
+        "content security policy",
+        "csp",
+        "missing content security policy"
+      ],
+      "category_aliases": [
+        "A02:2025 Security Misconfiguration"
+      ],
+      "plugins": [
+        "headers"
+      ],
+      "cwe_mappings": [],
+      "owasp_mappings": [
+        {
+          "id": "A02:2025",
+          "source_id": "owasp-2025-a02",
+          "relation": "concept_reference"
+        }
+      ],
+      "remediation": [
+        {
+          "text": "Design a policy for required application resources and test its compatibility.",
+          "source_ids": [
+            "owasp-csp"
+          ]
+        },
+        {
+          "text": "Use report-only monitoring during rollout, then verify an enforced policy.",
+          "source_ids": [
+            "owasp-csp"
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "text": "Inspect delivered policies and browser violations on representative application flows.",
+          "source_ids": [
+            "owasp-csp"
+          ]
+        }
+      ],
+      "limitations": [
+        "Report-only does not enforce blocking. This hardening entry has no CWE mapping and is not proof of an exploitable vulnerability."
+      ],
+      "source_ids": [
+        "owasp-csp",
+        "owasp-2025-a02"
+      ],
+      "review_status": "verified",
+      "reviewed_on": "2026-11-22",
+      "scanner_scope": "planned"
+    }
+  ]
+}

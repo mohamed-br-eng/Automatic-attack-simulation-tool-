@@ -34,13 +34,13 @@ SEVERITY_ORDER = [
 ]
 _SEVERITY_RANK = {s: i for i, s in enumerate(SEVERITY_ORDER)}
 
-# dataviz status palette (brand-neutral, validated >= 3:1 on dark surface).
+# Status palette (brand-neutral, validated >= 4.5:1 on white surface).
 SEVERITY_COLORS = {
-    Severity.CRITICAL: "#d03b3b",   # critical
-    Severity.HIGH: "#ec835a",       # serious
-    Severity.MEDIUM: "#fab219",     # warning
-    Severity.LOW: "#3987e5",        # series blue (dark step)
-    Severity.INFO: "#898781",       # muted
+    Severity.CRITICAL: "#b91c1c",   # critical red
+    Severity.HIGH: "#c2410c",       # high orange
+    Severity.MEDIUM: "#b45309",     # warning amber
+    Severity.LOW: "#0062A3",        # ISEP blue
+    Severity.INFO: "#6b7280",       # info grey
 }
 
 

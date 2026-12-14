@@ -16,8 +16,10 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import re
 import sys
 import time
+from datetime import datetime
 from pathlib import Path
 
 import httpx
@@ -222,7 +224,10 @@ def main() -> None:
 
     out = Path(args.output_dir)
     out.mkdir(exist_ok=True)
-    scan_id = args.scan_id or f"scan-{int(time.time())}"
+
+    ts = datetime.now().strftime("%Y%m%d-%H%M%S")
+    safe_host = re.sub(r"[^a-zA-Z0-9._-]", "_", args.target)
+    scan_id = args.scan_id or f"{safe_host}-{args.port}-{ts}"
     rb = ReportBuilder(findings, target=args.target, scan_id=scan_id)
 
     json_path = out / f"{scan_id}.json"

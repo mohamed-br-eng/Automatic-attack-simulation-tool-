@@ -3,224 +3,434 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Security Scan Report - {{ meta.target }}</title>
+<title>Penetration Test Report - {{ meta.target }}</title>
 <style>
-  /* Brand-neutral palette: surfaces + validated status colors. */
   :root {
-    --plane:      #0d0d0d;   /* page plane            */
-    --surface-1:  #161615;   /* card surface          */
-    --surface-2:  #211f1e;   /* nested surface        */
-    --ink:        #f0efec;   /* primary text          */
-    --ink-2:      #c3c2b7;   /* secondary text        */
-    --muted:      #898781;   /* axis / labels         */
-    --border:     rgba(255,255,255,0.10);
-    --grid:       #2c2c2a;
-    --accent:     #3987e5;
-    color-scheme: dark;
+    --isep-blue: #0062A3;
+    --isep-blue-dark: #004d80;
+    --isep-gold: #F59D00;
+    --bg: #fff;
+    --ink: #1a1a1a;
+    --ink-2: #333;
+    --ink-3: #666;
+    --border: #bbb;
+    --border-light: #ddd;
+    --sev-crit: #b91c1c;
+    --sev-high: #c2410c;
+    --sev-med: #b45309;
+    --sev-low: #0062A3;
+    --sev-info: #555;
   }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    margin: 0; background: var(--plane); color: var(--ink);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    line-height: 1.55; font-size: 14.5px;
-    font-feature-settings: "kern" 1;
+    background: var(--bg); color: var(--ink);
+    font-family: "Times New Roman", Georgia, serif;
+    font-size: 15px; line-height: 1.55;
   }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 40px 24px 64px; }
 
-  /* Header */
-  .masthead { border-bottom: 1px solid var(--border); padding-bottom: 20px; }
-  .eyebrow { color: var(--muted); font-size: 11.5px; letter-spacing: .14em;
-             text-transform: uppercase; font-weight: 600; }
-  .masthead h1 { margin: 6px 0 14px; font-size: 25px; font-weight: 650;
-                 letter-spacing: -.01em; }
-  .metagrid { display: flex; flex-wrap: wrap; gap: 8px 28px; color: var(--ink-2);
-              font-size: 12.5px; }
-  .metagrid b { color: var(--ink); font-weight: 600; }
-  .metagrid code { color: var(--accent); font-family: ui-monospace, "Cascadia Code",
-                   Consolas, monospace; font-size: 12px; }
+  /* ---- COVER PAGE ---- */
+  .cover {
+    min-height: 100vh; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; text-align: center;
+    padding: 60px 40px; page-break-after: always;
+  }
+  .cover-logo { width: 150px; margin-bottom: 50px; }
+  .cover-rule { width: 60px; height: 3px; background: var(--isep-blue); margin: 0 auto 30px; }
+  .cover-label {
+    font-family: Arial, sans-serif;
+    font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--ink-3); font-weight: 600; margin-bottom: 18px;
+  }
+  .cover h1 {
+    font-size: 32px; font-weight: 700; line-height: 1.25;
+    margin-bottom: 16px; max-width: 560px; color: var(--isep-blue-dark);
+  }
+  .cover-target {
+    font-size: 18px; color: var(--ink); font-family: "Courier New", monospace;
+    margin-bottom: 50px;
+  }
+  .cover-meta { color: var(--ink-2); font-size: 15px; line-height: 2; }
+  .cover-meta b { font-weight: 700; }
+  .cover-class {
+    margin-top: 40px; padding: 8px 24px; border: 1px solid var(--ink);
+    font-family: Arial, sans-serif;
+    font-size: 11px; letter-spacing: 0.1em;
+    text-transform: uppercase; font-weight: 700;
+  }
+  .cover-dept {
+    margin-top: 40px; font-size: 13px; color: var(--ink-3);
+    line-height: 1.7;
+  }
 
-  h2 { font-size: 13px; letter-spacing: .1em; text-transform: uppercase;
-       color: var(--muted); font-weight: 600; margin: 40px 0 14px; }
+  /* ---- LAYOUT ---- */
+  .wrap { max-width: 800px; margin: 0 auto; padding: 50px 40px 80px; }
 
-  /* Posture + tiles */
-  .posture-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
-                 margin-bottom: 18px; }
-  .posture { display: inline-flex; align-items: center; gap: 8px;
-             padding: 7px 15px; border-radius: 8px; font-weight: 650;
-             font-size: 13px; color: #fff; }
-  .posture .dot { width: 9px; height: 9px; border-radius: 50%;
-                  background: rgba(255,255,255,.85); }
-  .posture-note { color: var(--ink-2); font-size: 13px; }
-  .posture-note b { color: var(--ink);
-                    font-variant-numeric: tabular-nums; }
+  /* ---- TABLE OF CONTENTS ---- */
+  .toc { page-break-after: always; }
+  .toc h2 { font-size: 20px; margin-bottom: 20px; font-weight: 700; color: var(--isep-blue-dark); }
+  .toc ol { list-style: none; counter-reset: toc; }
+  .toc li {
+    counter-increment: toc; padding: 8px 0;
+    border-bottom: 1px dotted var(--border-light); font-size: 15px;
+  }
+  .toc li::before {
+    content: counter(toc) ".  "; font-weight: 700; color: var(--ink);
+  }
+  .toc a { color: var(--ink); text-decoration: none; }
 
-  .tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
-  @media (max-width: 640px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
-  .tile { background: var(--surface-1); border: 1px solid var(--border);
-          border-radius: 11px; padding: 14px 16px; position: relative;
-          overflow: hidden; }
-  .tile::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0;
-                  width: 3px; background: var(--c, var(--muted)); }
-  .tile .n { font-size: 30px; font-weight: 680; line-height: 1;
-             font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
-  .tile .l { color: var(--muted); font-size: 10.5px; text-transform: uppercase;
-             letter-spacing: .1em; font-weight: 600; margin-top: 8px;
-             display: flex; align-items: center; gap: 6px; }
-  .tile .l .sw { width: 8px; height: 8px; border-radius: 2px;
-                 background: var(--c, var(--muted)); }
+  /* ---- SECTION HEADERS ---- */
+  h2.section {
+    font-size: 21px; font-weight: 700; margin-bottom: 16px;
+    padding-bottom: 6px; border-bottom: 2px solid var(--isep-blue);
+    color: var(--isep-blue-dark);
+  }
+  h2.section .num { color: var(--ink-3); font-weight: 700; margin-right: 8px; }
+  h3 {
+    font-size: 16px; font-weight: 700; margin: 22px 0 8px;
+    color: var(--ink);
+  }
+  p { margin-bottom: 12px; }
 
-  /* Severity distribution bar */
-  .dist { display: flex; width: 100%; height: 14px; border-radius: 5px;
-          overflow: hidden; margin: 6px 0 8px; background: var(--surface-2); }
-  .dist span { height: 100%; border-right: 2px solid var(--plane); }
-  .dist span:last-child { border-right: 0; }
-  .dist-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--ink-2);
-                 font-size: 11.5px; }
-  .dist-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 2px;
-                   margin-right: 6px; vertical-align: baseline; }
+  /* ---- TABLES (plain, conventional) ---- */
+  table {
+    width: 100%; border-collapse: collapse; margin: 14px 0 22px;
+    font-size: 14px;
+  }
+  th, td {
+    padding: 7px 10px; border: 1px solid var(--border); text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #f0f0f0; font-weight: 700;
+    font-family: Arial, sans-serif; font-size: 13px;
+  }
+  td.num, th.num { text-align: center; }
+  .sev-label { font-weight: 700; }
 
-  /* Top risks */
-  ol.risks { margin: 6px 0 0; padding-left: 0; list-style: none; }
-  ol.risks li { padding: 10px 0; border-bottom: 1px solid var(--border);
-                display: flex; align-items: baseline; gap: 12px; }
-  ol.risks li:last-child { border-bottom: 0; }
-  ol.risks .rank { color: var(--muted); font-size: 12px; min-width: 20px;
-                   font-variant-numeric: tabular-nums; }
-  ol.risks .rt { flex: 1; }
-  ol.risks .rt b { font-weight: 600; }
-  ol.risks .rt small { color: var(--muted); display: block; font-size: 12px; }
-  ol.risks .score { font-variant-numeric: tabular-nums; font-weight: 650;
-                    font-size: 13px; }
+  /* ---- FINDINGS ---- */
+  .finding { margin: 22px 0; page-break-inside: avoid; }
+  .finding h3 {
+    border-left: none; margin-bottom: 8px;
+    padding-bottom: 4px; border-bottom: 1px solid var(--border-light);
+  }
+  .finding h3 .tag {
+    font-family: Arial, sans-serif; font-size: 12px; font-weight: 700;
+    margin-left: 8px;
+  }
+  .finding-meta { margin: 0 0 10px; font-size: 14px; }
+  .finding-meta tr td:first-child {
+    width: 150px; font-weight: 700; background: #f7f7f7;
+  }
+  .finding-meta code, code.inline {
+    font-family: "Courier New", monospace; font-size: 13px;
+  }
+  .reco p { margin: 6px 0 0; }
+  .reco b { font-family: Arial, sans-serif; font-size: 13px; }
+  details { margin-top: 10px; }
+  summary {
+    cursor: pointer; font-family: Arial, sans-serif; font-size: 13px;
+    font-weight: 700; color: var(--isep-blue);
+  }
+  pre.evidence {
+    background: #f7f7f7; border: 1px solid var(--border-light);
+    padding: 10px 12px; margin: 8px 0 0;
+    font-size: 13px; overflow-x: auto; white-space: pre-wrap;
+    word-break: break-word; color: var(--ink-2);
+    font-family: "Courier New", monospace;
+  }
 
-  /* Findings */
-  .finding { background: var(--surface-1); border: 1px solid var(--border);
-             border-left: 4px solid var(--c, var(--muted)); border-radius: 10px;
-             padding: 16px 18px; margin: 12px 0; }
-  .finding h3 { margin: 0 0 10px; font-size: 15.5px; font-weight: 620; }
-  .badges { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
-  .badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px;
-           border-radius: 6px; font-size: 11px; font-weight: 650;
-           background: var(--surface-2); color: var(--ink-2); }
-  .badge.sev { color: #fff; }
-  .badge .sw { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
-  .kv { color: var(--muted); font-size: 12px; margin: 3px 0;
-        font-variant-numeric: tabular-nums; }
-  .kv b { color: var(--ink-2); font-weight: 600; }
-  .reco { background: var(--surface-2); border-radius: 8px; padding: 10px 13px;
-          margin-top: 11px; font-size: 13.5px; }
-  .reco b { color: var(--accent); }
-  details { margin-top: 11px; }
-  summary { cursor: pointer; color: var(--accent); font-size: 12.5px;
-            font-weight: 600; user-select: none; }
-  summary:hover { text-decoration: underline; }
-  pre { background: #0b0b0a; border: 1px solid var(--border); border-radius: 7px;
-        padding: 11px 13px; overflow-x: auto; font-size: 12px; margin: 8px 0 0;
-        white-space: pre-wrap; word-break: break-word; color: var(--ink-2);
-        font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
+  /* ---- FOOTER ---- */
+  footer {
+    margin-top: 50px; padding-top: 14px;
+    border-top: 1px solid var(--border);
+    color: var(--ink-3); font-size: 12px; text-align: center;
+  }
 
-  footer { margin-top: 48px; color: var(--muted); font-size: 11.5px;
-           border-top: 1px solid var(--border); padding-top: 16px; }
+  /* ---- PRINT ---- */
   @media print {
-    body { background: #fff; color: #111; }
-    .wrap { max-width: none; }
-    details { display: block; } details > summary { display: none; }
+    .cover { min-height: auto; page-break-after: always; }
+    .finding { page-break-inside: avoid; }
+    details[open] > summary { display: none; }
+    @page { margin: 2cm; }
   }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="masthead">
-    <div class="eyebrow">Security Assessment</div>
-    <h1>Automated Web Attack Simulation - Report</h1>
-    <div class="metagrid">
-      <span><b>Target</b> <code>{{ meta.target }}</code></span>
-      <span><b>Tool</b> {{ meta.tool }}</span>
-      <span><b>Generated</b> {{ meta.generated_at }}</span>
-      {% if meta.scan_id %}<span><b>Scan</b> <code>{{ meta.scan_id }}</code></span>{% endif %}
-    </div>
-  </header>
 
-  <h2>Executive Summary</h2>
-  <div class="posture-row">
-    <span class="posture" style="background: {{ summary.posture | sev_color }}">
-      <span class="dot"></span> Overall posture: {{ summary.posture }}
-    </span>
-    <span class="posture-note"><b>{{ summary.total }}</b>
-      finding{{ "s" if summary.total != 1 else "" }} in total.</span>
+<!-- 1. COVER PAGE -->
+<div class="cover">
+  <svg class="cover-logo" viewBox="0 0 400 120" xmlns="http://www.w3.org/2000/svg">
+    <text x="10" y="95" fill="#0062A3" font-family="Arial,sans-serif"
+          font-size="100" font-weight="800" letter-spacing="-2">isep</text>
+    <rect x="300" y="15" width="55" height="55" rx="3" fill="#0062A3"/>
+    <rect x="290" y="45" width="40" height="40" rx="3" fill="#F59D00"/>
+    <rect x="320" y="55" width="55" height="48" rx="3" fill="#b0b0b0"/>
+  </svg>
+  <div class="cover-rule"></div>
+  <div class="cover-label">Cybersecurity PFE - Security Assessment Report</div>
+  <h1>Penetration Test Report</h1>
+  <div class="cover-target">{{ meta.target }}</div>
+  <div class="cover-meta">
+    <b>Tool:</b> {{ meta.tool }}<br>
+    <b>Date:</b> {{ meta.generated_at[:10] }}<br>
+    {% if meta.scan_id %}<b>Scan ID:</b> {{ meta.scan_id }}<br>{% endif %}
   </div>
+  <div class="cover-class">Confidential - Authorized Use Only</div>
+  <div class="cover-dept">
+    ISEP - Institut Superieur d'Electronique de Paris<br>
+    P4 - Web Authentication, Access Control and Reporting
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- 2. TABLE OF CONTENTS -->
+<div class="toc">
+  <h2>Table of Contents</h2>
+  <ol>
+    <li><a href="#exec">Executive Summary</a></li>
+    <li><a href="#scope">Scope and Methodology</a></li>
+    <li><a href="#risk">Risk Overview</a></li>
+    <li><a href="#findings">Technical Findings</a></li>
+    <li><a href="#reco">Recommendations</a></li>
+    <li><a href="#conclusion">Conclusion</a></li>
+  </ol>
+</div>
+
+<!-- 3. EXECUTIVE SUMMARY -->
+<div id="exec">
+  <h2 class="section"><span class="num">1.</span>Executive Summary</h2>
+
+  <p>
+    An automated penetration test was conducted against <b>{{ meta.target }}</b>
+    to identify security vulnerabilities in the web application.
+    The assessment covered authentication mechanisms, access control,
+    and common web attack vectors from the <b>OWASP Top 10 (2025)</b> methodology.
+    {% if summary.total == 0 %}
+    No vulnerabilities were identified during this assessment.
+    {% else %}
+    A total of <b>{{ summary.total }}</b> finding{{ "s" if summary.total != 1 else "" }}
+    {{ "were" if summary.total != 1 else "was" }} identified, with an overall
+    risk level of <b>{{ summary.posture }}</b>.
+    {% endif %}
+  </p>
 
   {% if summary.total %}
-  <div class="dist" role="img" aria-label="Severity distribution">
-    {% for sev in severity_order %}{% if summary.by_severity[sev] %}
-    <span style="flex: {{ summary.by_severity[sev] }}; background: {{ sev | sev_color }}"
-          title="{{ sev }}: {{ summary.by_severity[sev] }}"></span>
-    {% endif %}{% endfor %}
-  </div>
-  <div class="dist-legend">
-    {% for sev in severity_order %}
-    <span><i style="background: {{ sev | sev_color }}"></i>{{ sev }} {{ summary.by_severity[sev] }}</span>
-    {% endfor %}
-  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Severity</th>
+        <th class="num">Count</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="sev-label" style="color:var(--sev-crit)">CRITICAL</td>
+        <td class="num">{{ summary.by_severity.CRITICAL }}</td>
+        <td>Immediate exploitation possible, full system compromise</td></tr>
+      <tr><td class="sev-label" style="color:var(--sev-high)">HIGH</td>
+        <td class="num">{{ summary.by_severity.HIGH }}</td>
+        <td>Significant risk, unauthorized access or data exposure</td></tr>
+      <tr><td class="sev-label" style="color:var(--sev-med)">MEDIUM</td>
+        <td class="num">{{ summary.by_severity.MEDIUM }}</td>
+        <td>Moderate risk, may require specific conditions to exploit</td></tr>
+      <tr><td class="sev-label" style="color:var(--sev-low)">LOW</td>
+        <td class="num">{{ summary.by_severity.LOW }}</td>
+        <td>Minor risk, limited impact</td></tr>
+      <tr><td class="sev-label" style="color:var(--sev-info)">INFO</td>
+        <td class="num">{{ summary.by_severity.INFO }}</td>
+        <td>Informational, no direct security impact</td></tr>
+      <tr>
+        <td class="sev-label">TOTAL</td>
+        <td class="num"><b>{{ summary.total }}</b></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
   {% endif %}
+</div>
 
-  <div class="tiles" style="margin-top: 18px;">
-    {% for sev in severity_order %}
-    <div class="tile" style="--c: {{ sev | sev_color }}">
-      <div class="n">{{ summary.by_severity[sev] }}</div>
-      <div class="l"><span class="sw"></span>{{ sev }}</div>
-    </div>
-    {% endfor %}
-  </div>
+<!-- 4. SCOPE AND METHODOLOGY -->
+<div id="scope" style="margin-top: 40px;">
+  <h2 class="section"><span class="num">2.</span>Scope and Methodology</h2>
+
+  <h3>Target Information</h3>
+  <table>
+    <tr><td style="width:170px;font-weight:700">Target</td><td><code class="inline">{{ meta.target }}</code></td></tr>
+    <tr><td style="font-weight:700">Scan ID</td><td>{{ meta.scan_id or "N/A" }}</td></tr>
+    <tr><td style="font-weight:700">Date</td><td>{{ meta.generated_at[:10] }}</td></tr>
+    <tr><td style="font-weight:700">Tool</td><td>{{ meta.tool }}</td></tr>
+    <tr><td style="font-weight:700">Assessment Type</td><td>Automated penetration test (grey-box)</td></tr>
+  </table>
+
+  <h3>Testing Methodology</h3>
+  <p>
+    The assessment follows the OWASP Testing Guide and PTES (Penetration Testing
+    Execution Standard) methodology. All tests were conducted against an authorized
+    target on a private/lab network.
+  </p>
+  <ul style="padding-left: 22px; margin-bottom: 14px;">
+    <li><b>Authentication Testing</b> - Brute force with CSRF token handling, HTTP Basic/Digest</li>
+    <li><b>Access Control Testing</b> - IDOR (Insecure Direct Object Reference), dangerous HTTP methods</li>
+    <li><b>SSRF Testing</b> - Server-Side Request Forgery via URL parameters</li>
+    <li><b>Scoring</b> - CVSS 4.0 base score with EPSS risk-based prioritization</li>
+  </ul>
+
+  <h3>Limitations</h3>
+  <p>
+    This automated assessment does not replace a full manual penetration test.
+    It covers authentication and access control vectors from OWASP Top 10 (2025)
+    categories A01 and A07. Other categories (injection, cryptographic failures,
+    etc.) are covered by other team modules.
+  </p>
+</div>
+
+<!-- 5. RISK OVERVIEW -->
+<div id="risk" style="margin-top: 40px;">
+  <h2 class="section"><span class="num">3.</span>Risk Overview</h2>
 
   {% if summary.top_risks %}
-  <h2>Top Risks</h2>
-  <ol class="risks">
-    {% for r in summary.top_risks %}
-    <li>
-      <span class="rank">{{ loop.index }}</span>
-      <span class="rt"><b>{{ r.title }}</b><small>{{ r.category }} · {{ r.severity }}</small></span>
-      <span class="score" style="color: {{ r.severity | sev_color }}">
-        {{ "%.1f"|format(r.cvss_score) }}</span>
-    </li>
-    {% endfor %}
-  </ol>
+  <h3>Critical and High Risk Findings</h3>
+  <table>
+    <thead>
+      <tr>
+        <th class="num" style="width:36px">#</th>
+        <th>Finding</th>
+        <th style="width:160px">OWASP Category</th>
+        <th style="width:80px">Severity</th>
+        <th class="num" style="width:60px">CVSS</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in summary.top_risks %}
+      <tr>
+        <td class="num">{{ loop.index }}</td>
+        <td>{{ r.title }}</td>
+        <td>{{ r.category }}</td>
+        <td class="sev-label" style="color:{{ r.severity | sev_color }}">{{ r.severity }}</td>
+        <td class="num">{{ "%.1f"|format(r.cvss_score) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No critical or high severity findings were identified.</p>
   {% endif %}
+</div>
 
-  <h2>Technical Findings</h2>
+<!-- 6. TECHNICAL FINDINGS -->
+<div id="findings" style="margin-top: 40px;">
+  <h2 class="section"><span class="num">4.</span>Technical Findings</h2>
+
   {% for f in findings %}
-  <div class="finding" style="--c: {{ f.severity | sev_color }}">
-    <h3>{{ f.title }}</h3>
-    <div class="badges">
-      <span class="badge sev" style="background: {{ f.severity | sev_color }}">
-        <span class="sw"></span>{{ f.severity }}</span>
-      <span class="badge">{{ f.category }}</span>
-      {% if f.cvss_score %}<span class="badge">CVSS {{ "%.1f"|format(f.cvss_score) }}</span>{% endif %}
-      {% if f.epss is not none %}<span class="badge">EPSS {{ "%.3f"|format(f.epss) }}</span>{% endif %}
-    </div>
-    {% if f.cvss_vector %}<div class="kv"><b>Vector</b> {{ f.cvss_vector }}</div>{% endif %}
-    {% if f.target %}<div class="kv"><b>Target</b> {{ f.target }}</div>{% endif %}
-    {% if f.plugin %}<div class="kv"><b>Module</b> {{ f.plugin }}</div>{% endif %}
+  <div class="finding">
+    <h3>
+      {{ loop.index }}. {{ f.title }}
+      <span class="tag" style="color:{{ f.severity | sev_color }}">[{{ f.severity }}]</span>
+    </h3>
+    <table class="finding-meta">
+      <tr><td>Category</td><td>{{ f.category }}</td></tr>
+      {% if f.cvss_score %}<tr><td>CVSS Score</td><td><b>{{ "%.1f"|format(f.cvss_score) }}</b> / 10.0</td></tr>{% endif %}
+      {% if f.cvss_vector %}<tr><td>CVSS Vector</td><td><code>{{ f.cvss_vector }}</code></td></tr>{% endif %}
+      {% if f.epss is not none %}<tr><td>EPSS</td><td>{{ "%.1f"|format(f.epss * 100) }}% exploitation probability</td></tr>{% endif %}
+      {% if f.target %}<tr><td>Target</td><td><code>{{ f.target }}</code></td></tr>{% endif %}
+      {% if f.plugin %}<tr><td>Module</td><td>{{ f.plugin }}</td></tr>{% endif %}
+    </table>
 
-    <div class="reco"><b>Remediation.</b> {{ f.recommendation }}</div>
+    <div class="reco">
+      <p><b>Recommendation:</b> {{ f.recommendation }}</p>
+    </div>
 
     {% if f.evidence or f.request or f.response %}
     <details>
-      <summary>Evidence (payload / request / response)</summary>
-      {% if f.evidence %}<pre>{{ f.evidence }}</pre>{% endif %}
-      {% if f.request %}<pre>&gt; {{ f.request }}</pre>{% endif %}
-      {% if f.response %}<pre>&lt; {{ f.response }}</pre>{% endif %}
+      <summary>View Evidence</summary>
+      {% if f.evidence %}<pre class="evidence">{{ f.evidence }}</pre>{% endif %}
+      {% if f.request %}<pre class="evidence">REQUEST: {{ f.request }}</pre>{% endif %}
+      {% if f.response %}<pre class="evidence">RESPONSE: {{ f.response }}</pre>{% endif %}
     </details>
     {% endif %}
   </div>
   {% else %}
-  <p style="color: var(--ink-2);">No findings.</p>
+  <p>No findings to report.</p>
   {% endfor %}
+</div>
 
-  <footer>
-    Report generated automatically - {{ meta.tool }}.
-    For authorized offline lab testing only.
-  </footer>
+<!-- 7. RECOMMENDATIONS -->
+<div id="reco" style="margin-top: 40px;">
+  <h2 class="section"><span class="num">5.</span>Recommendations</h2>
+
+  {% if findings %}
+  <p>
+    The following table summarizes all recommendations, ordered by priority
+    (highest severity first).
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th class="num" style="width:60px">Priority</th>
+        <th style="width:80px">Severity</th>
+        <th>Finding</th>
+        <th>Recommendation</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for f in findings %}
+      <tr>
+        <td class="num">{{ loop.index }}</td>
+        <td class="sev-label" style="color:{{ f.severity | sev_color }}">{{ f.severity }}</td>
+        <td>{{ f.title }}</td>
+        <td>{{ f.recommendation }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No recommendations at this time.</p>
+  {% endif %}
+</div>
+
+<!-- 8. CONCLUSION -->
+<div id="conclusion" style="margin-top: 40px;">
+  <h2 class="section"><span class="num">6.</span>Conclusion</h2>
+
+  <p>
+    {% if summary.by_severity.get("CRITICAL", 0) > 0 or summary.by_severity.get("HIGH", 0) > 0 %}
+    This assessment identified <b>{{ summary.by_severity.get("CRITICAL", 0) + summary.by_severity.get("HIGH", 0) }}</b>
+    high or critical severity
+    finding{{ "s" if summary.by_severity.get("CRITICAL", 0) + summary.by_severity.get("HIGH", 0) != 1 else "" }}
+    that require immediate remediation.
+    The vulnerabilities detected could allow an attacker to gain unauthorized
+    access to user accounts and sensitive data.
+    It is recommended to address the high-priority items first and schedule
+    a follow-up assessment after remediation.
+    {% elif summary.total > 0 %}
+    The assessment identified <b>{{ summary.total }}</b> finding{{ "s" if summary.total != 1 else "" }}
+    of moderate or lower severity. While no critical risks were found, the
+    identified issues should be addressed according to the prioritized
+    recommendations above.
+    {% else %}
+    No vulnerabilities were identified during this assessment. The tested
+    components appear to be properly secured against the attack vectors
+    covered by this test. Regular assessments are recommended to maintain
+    this security posture.
+    {% endif %}
+  </p>
+
+  <h3>Next Steps</h3>
+  <ul style="padding-left: 22px;">
+    <li>Remediate findings in priority order (critical and high first)</li>
+    <li>Verify fixes with a targeted re-test</li>
+    <li>Schedule periodic assessments to detect regressions</li>
+    <li>Review access control policies and authentication mechanisms</li>
+  </ul>
+</div>
+
+<footer>
+  ISEP - Institut Superieur d'Electronique de Paris<br>
+  {{ meta.tool }} - Report generated on {{ meta.generated_at[:10] }}.
+  This document is confidential and intended for authorized recipients only.
+</footer>
+
 </div>
 </body>
 </html>

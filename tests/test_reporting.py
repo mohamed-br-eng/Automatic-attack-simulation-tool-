@@ -40,7 +40,7 @@ def test_html_renders():
     assert "<!doctype html>" in html.lower()
     assert "admin:password" in html
     assert "Executive Summary" in html
-    assert "#ec835a" in html  # HIGH severity status color (brand-neutral palette)
+    assert "#0062A3" in html  # ISEP blue (LOW severity color)
 
 
 def test_empty_report():

@@ -110,7 +110,10 @@ async def test_full_pipeline(tmp_path):
             "auth_url": AUTH_URL,
         })
         target = Target(host="127.0.0.1", port=8080)
-        registry = get_registry()
+        # This fixture mocks P4 endpoints only. P2/P3 have separate integration
+        # coverage; do not execute newly registered network plugins here.
+        registry = {name: cls for name, cls in get_registry().items()
+                    if cls.__module__.startswith("plugins.p4_auth.")}
         assert len(registry) >= 3, f"Expected >=3 plugins, got {list(registry)}"
 
         all_findings: list[Finding] = []

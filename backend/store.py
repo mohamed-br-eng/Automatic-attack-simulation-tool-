@@ -9,7 +9,7 @@ import uuid
 from core.context import Context, Target
 from core.finding import Finding
 from core.orchestrator import PluginExecutionResult, run_plugins
-from core.plugin import get_registry
+from backend.plugins import get_registry
 from reporting import ReportBuilder, ReportMeta
 from backend.models import CreateScanRequest, ReportOut, ScanSnapshotOut
 

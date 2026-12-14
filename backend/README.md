@@ -96,3 +96,28 @@ The opt-in React/Ollama test accepts `P5_LIVE_API=http://127.0.0.1:8000/p5/assis
 and `P5_LIVE_ARTIFACT_PATH` to save the result outside historical evaluation files.
 Run it from `frontend/` with `npm exec -- vitest run src/test/assistant.live.test.tsx`.
 The ordinary suite uses mocked providers and does not require Ollama.
+
+## All-parts integration candidate
+
+The local `integration/all-parts-20261214` candidate additionally contains the
+replacement repository's P4 snapshot, Fael's P2 and Djelloul's standalone P3.
+It is uncommitted pending review; existing `main` and contributor refs are intact.
+
+P1's `backend/plugins.py` runs P2 port scan -> banner -> CVE correlation in order,
+and exposes P2 CORS/Host-header plugins. DoS implementations are preserved but
+excluded from automatic API execution. This does not certify their safety or
+the accuracy of P2's heuristic/offline CVE matches and fixed demo EPSS values.
+
+P3 source remains under its original `p3_web_recon 2/` folder. A private import
+namespace adapts its `core` import without replacing the shared `core` module.
+The P3 pipeline retains one request budget and runs crawler before subsequent
+checks. Its loopback-only scope is preserved. Its observation IDs become evidence
+labels; shared Finding UUIDs prevent duplicates. P3 has no computed CVSS: the
+shared default score remains zero and the vector is blank, not an asserted score.
+SQLi error signatures and reflected inert XSS canaries remain unconfirmed signals.
+Command/NoSQL checks remain explicitly unimplemented. BeautifulSoup is required.
+
+The main CLI remains Mohamed's implementation; the unified pipeline is exposed
+through P1's API. The existing per-plugin orchestration deadline also bounds each
+composite pipeline, so sufficiently slow scans can fail and retain only findings
+from completed plugins. Persistent storage and production hardening are separate.

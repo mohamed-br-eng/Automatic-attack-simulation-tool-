@@ -100,6 +100,20 @@ async def test_full_pipeline(tmp_path):
             return httpx.Response(401, headers={"www-authenticate": 'Basic realm="lab"'})
         mock.get(AUTH_URL).mock(side_effect=auth_handler)
 
+        # --- JWT attack mock (probe URL = idor_url with id=1, all tokens rejected) ---
+        mock.get(f"{HOST}/api/user/1").mock(
+            return_value=httpx.Response(200, text='{"id":1,"email":"u1@x.com"}'))
+
+        # --- Open redirect mock (no redirect params reflected) ---
+        mock.get(HOST + "/", params=None).mock(
+            return_value=httpx.Response(200, text="<html>home</html>"))
+        mock.get(HOST + "/login.php", params=None).mock(
+            return_value=httpx.Response(200, text=LOGIN_HTML))
+
+        # --- Path traversal + open redirect catch-all (no sensitive content returned) ---
+        mock.get(url__startswith=HOST).mock(
+            return_value=httpx.Response(200, text="<html>ok</html>"))
+
         # --- Run all plugins ---
         ctx = Context(authorized=True, extra={
             "login_url": LOGIN_URL,

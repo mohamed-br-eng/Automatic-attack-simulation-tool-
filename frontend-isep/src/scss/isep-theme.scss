@@ -1,0 +1,206 @@
+// ISEP theme on top of Orange Boosted (Bootstrap 5.3).
+// We use Boosted as the accessible component base, but re-skin it with the
+// ISEP visual identity. We do NOT import Boosted's orange-helvetica partial:
+// those fonts are licensed for Orange brand usage only. We use Inter instead.
+
+// 1. Boosted functions first (needed before any variable override).
+@import "boosted/scss/functions";
+
+// 2. ISEP brand variable overrides (colors from the ISEP logo).
+$isep-blue:        #0062A3;
+$isep-blue-dark:   #004D80;
+$isep-orange:      #F59D00;
+$isep-blue-light:  #D4E7F2;
+$isep-grey-light:  #E3E2E2;
+
+// Map Boosted's theme onto ISEP colors.
+// Orange is an ACCENT only (badges, highlights), never a default button color,
+// so $secondary is a neutral slate - this prevents stray orange buttons.
+$primary:   $isep-blue;
+$secondary: #5b6b78;
+$dark:      $isep-blue-dark;
+$light:     #f5f7fa;
+
+// CRITICAL: Boosted hardcodes .btn-primary, active button-group items, form
+// switches, navbar-active and pagination-active to $supporting-orange (Orange's
+// #ff7900), NOT to $primary. Overriding this one token re-skins every one of
+// those "active/selected" states to ISEP blue in a single place.
+$supporting-orange:    $isep-blue;
+$component-active-bg:  $isep-blue;
+
+// Typography: Inter instead of the Orange-only font.
+$font-family-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+// Links follow the ISEP blue.
+$link-color:            $primary;
+$link-hover-color:      $isep-blue-dark;
+$link-decoration:       none;
+$link-hover-decoration: underline;
+
+// Slightly softer, professional rounding (ISEP site is clean, not sharp).
+$border-radius:    .375rem;
+$border-radius-sm: .25rem;
+$border-radius-lg: .5rem;
+
+// 3. The rest of Boosted (variables use !default, so our overrides win).
+@import "boosted/scss/variables";
+@import "boosted/scss/variables-dark";
+
+// Extend the theme-colors map with named ISEP tokens for utilities
+// (bg-isep-blue, text-isep-orange, etc.).
+$custom-colors: (
+  "isep-blue":       $isep-blue,
+  "isep-blue-dark":  $isep-blue-dark,
+  "isep-orange":     $isep-orange,
+  "isep-blue-light": $isep-blue-light,
+);
+$theme-colors: map-merge($theme-colors, $custom-colors);
+
+@import "boosted/scss/maps";
+@import "boosted/scss/mixins";
+@import "boosted/scss/root";
+
+// Full Boosted component set.
+@import "boosted/scss/boosted";
+
+// --- Primary button: white text on ISEP blue, darker-blue hover ------------
+// Boosted bakes black text + a light "highlight" hover into .btn-primary
+// (built for the light orange brand button). On ISEP dark blue we need white
+// text and a confident darker-blue hover instead.
+.btn-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #{$isep-blue-dark};
+  --bs-btn-hover-border-color: #{$isep-blue-dark};
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #{$isep-blue-dark};
+  --bs-btn-active-border-color: #{$isep-blue-dark};
+  --bs-btn-disabled-color: #fff;
+}
+
+// --- ISEP-specific CSS variables for custom components ---------------------
+:root {
+  --isep-blue:        #{$isep-blue};
+  --isep-blue-dark:   #{$isep-blue-dark};
+  --isep-orange:      #{$isep-orange};
+  --isep-blue-light:  #{$isep-blue-light};
+  --isep-grey-light:  #{$isep-grey-light};
+}
+
+// --- Sidebar navigation ----------------------------------------------------
+// Quiet by default, a white accent bar marks the active page. No chunky pill.
+.isep-nav-link {
+  color: #51616f;
+  border-left: 3px solid transparent;
+  border-radius: 0;
+  font-size: .9rem;
+  transition: background-color .15s ease, color .15s ease;
+
+  &:hover,
+  &:focus-visible {
+    color: $isep-blue;
+    background-color: #f1f6fa;
+  }
+
+  // ISEP gold marks the current page: the school's second colour, used as a
+  // signal rather than as decoration.
+  &.active {
+    color: $isep-blue-dark;
+    font-weight: 600;
+    background-color: #e9f2f9;
+    border-left-color: $isep-orange;
+  }
+}
+
+// Boosted turns .btn-light black on hover (its brand "highlight" behaviour).
+// Keep it a quiet light button instead, so it works on a blue header.
+.btn-light {
+  --bs-btn-color: #{$isep-blue-dark};
+  --bs-btn-bg: #fff;
+  --bs-btn-border-color: #fff;
+  --bs-btn-hover-color: #{$isep-blue-dark};
+  --bs-btn-hover-bg: #e9f2f9;
+  --bs-btn-hover-border-color: #e9f2f9;
+  --bs-btn-active-color: #{$isep-blue-dark};
+  --bs-btn-active-bg: #d7e8f4;
+  --bs-btn-active-border-color: #d7e8f4;
+}
+
+// --- Cards -----------------------------------------------------------------
+// Boosted draws a heavy black rule under .card-header (its brand style).
+// Soften it to a light grey so headers read as quiet labels.
+.card-header {
+  background-color: #fff;
+  border-bottom: 1px solid #e9eef3;
+  position: relative;
+}
+
+// A short ISEP gold tick under each card title ties the panels to the school
+// palette without colouring any control.
+.card-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 36px;
+  height: 2px;
+  background: $isep-orange;
+}
+
+// --- Normal, documentary tables -------------------------------------------
+// Plain rules and a quiet header. No tinted zebra, no rounded cells.
+.table {
+  --bs-table-bg: transparent;
+  font-size: .9rem;
+
+  > thead > tr > th {
+    font-weight: 600;
+    font-size: .78rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: #5b6b78;
+    background-color: #f4f6f8;
+    border-bottom: 1px solid #dde3e8;
+    padding: .6rem .75rem;
+  }
+
+  > tbody > tr > td {
+    padding: .7rem .75rem;
+    border-bottom: 1px solid #edf1f4;
+    vertical-align: middle;
+  }
+}
+
+// --- Form controls ---------------------------------------------------------
+// Flat, even border and a clear ISEP blue focus ring.
+.form-control,
+.form-select {
+  border: 1px solid #ccd5dd;
+  border-radius: .25rem;
+  font-size: .92rem;
+  padding: .5rem .75rem;
+  box-shadow: none;
+
+  &:focus {
+    border-color: $isep-blue;
+    box-shadow: 0 0 0 3px rgba(0, 98, 163, .15);
+  }
+}
+
+// --- Page entrance: a light, staggered rise -------------------------------
+@keyframes isepRise {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.isep-rise {
+  animation: isepRise .45s cubic-bezier(.22, .61, .36, 1) both;
+}
+
+@for $i from 1 through 8 {
+  .isep-rise-#{$i} { animation-delay: #{$i * 60}ms; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .isep-rise { animation: none; }
+}
